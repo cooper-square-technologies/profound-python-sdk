@@ -582,11 +582,17 @@ def _merge_scheme_credentials(parts: List[SchemeCredentials]) -> SchemeCredentia
 
 @dataclass(frozen=True)
 class AuthLocations:
-    """The lower-cased header names, and the query and cookie names, the client's credentials use."""
+    """
+    The lower-cased header names, and the query and cookie names, the client's credentials use.
+
+    `scheme_headers` holds the same header names by the security scheme they belong to, keyed as
+    `_auth_by_scheme` is, so an operation's own check can tell whose header a caller left out.
+    """
 
     headers: frozenset[str] = frozenset()
     query: frozenset[str] = frozenset()
     cookies: frozenset[str] = frozenset()
+    scheme_headers: Mapping[str, frozenset[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -927,7 +933,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         _strict_response_validation: bool,
         max_retries: int = DEFAULT_MAX_RETRIES,
         timeout: float | Timeout | None = DEFAULT_TIMEOUT,
-        custom_headers: Mapping[str, str] | None = None,
+        custom_headers: Mapping[str, str | Omit] | None = None,
         custom_query: Mapping[str, object] | None = None,
     ) -> None:
         self._version = version
@@ -1017,6 +1023,75 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         """Where the client's credentials travel, configured or not."""
         return AuthLocations()
 
+    def _header_given(self, name: str, headers: Mapping[str, object], custom_headers: Mapping[str, object]) -> bool:
+        """
+        Whether the merged request `headers` carry a value for header `name`, or the caller left it out
+        on purpose (`_header_omitted`). Names match case-insensitively, as HTTP header names do.
+        """
+        lowered = name.lower()
+        return any(value for key, value in headers.items() if key.lower() == lowered) or self._header_omitted(
+            name, custom_headers
+        )
+
+    def _without_omitted(self, headers: dict[str, _T], custom_headers: Mapping[str, object]) -> dict[str, _T]:
+        """
+        `headers` with each credential header (`_auth_locations`) the caller decided on spelled the
+        caller's way only: gone when the caller left it out with `Omit()` (`_header_omitted`), and kept
+        only under the caller's spelling when the caller set it in another case than the SDK did.
+
+        `_merge_mappings` matches names exactly, so this is what lets
+        `default_headers={"authorization": Omit()}` remove a configured `Authorization`, and a call's
+        `{"authorization": "..."}` replace it rather than travel beside it. It reads credential headers
+        alone: the SDK writes `Omit()` placeholders of its own for an unset client option or header
+        argument, which must not remove a caller's value spelled another way.
+        """
+        credential_headers = self._auth_locations.headers
+        kept: dict[str, _T] = {}
+        for name, value in headers.items():
+            lowered = name.lower()
+            if lowered in credential_headers:
+                if self._header_omitted(name, custom_headers):
+                    continue
+                scope = self._deciding_headers(name, custom_headers)
+                # A spelling the caller did not write yields to the caller's, but only when the
+                # caller's value is on this request: a websocket connect never sends the client's
+                # `default_headers`, so their spelling must not remove the credential it does send.
+                if (
+                    scope is not None
+                    and name not in scope
+                    and any(key in headers for key in scope if key.lower() == lowered)
+                ):
+                    continue
+            kept[name] = value
+        return kept
+
+    def _deciding_headers(self, name: str, custom_headers: Mapping[str, object]) -> Mapping[str, object] | None:
+        """
+        The caller's headers that decide header `name`, matched case-insensitively: the call's own when
+        they name it, else the client's `default_headers` when those do, else `None`.
+        """
+        lowered = name.lower()
+        for scope in (custom_headers, self._custom_headers):
+            if any(key.lower() == lowered for key in scope):
+                return scope
+        return None
+
+    def _header_omitted(self, name: str, custom_headers: Mapping[str, object]) -> bool:
+        """
+        Whether the caller left header `name` out of the request with `Omit()`: in the call's own
+        headers, or, when those do not name it at all, in the client's `default_headers`
+        (`_deciding_headers`). A call that names the header decides for itself, so a real value there
+        wins over a client-wide `Omit()`.
+
+        Names match case-insensitively, and of several entries for one name the last wins, as it does
+        when the headers merge, so `copy(default_headers=...)` setting a real value replaces an `Omit()`.
+        """
+        scope = self._deciding_headers(name, custom_headers)
+        if scope is None:
+            return False
+        lowered = name.lower()
+        return isinstance([value for key, value in scope.items() if key.lower() == lowered][-1], Omit)
+
     def _credential_supplied(
         self,
         security: SecurityOptions,
@@ -1028,23 +1103,30 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         """
         Whether the request already carries a credential the caller set some other way than a client
         option — the client's `default_headers` or `default_query`, or the call's `extra_headers` or
-        `extra_query` — or omits a credential header on purpose, as the client-wide check accepts.
+        `extra_query` — or omits on purpose (`_header_omitted`) the header of a scheme the operation
+        lists.
 
         A value `_select_auth` put on the request is the client's own partial credential, not the
         caller's, so it never counts: a half-configured alternative is refused unless the caller
-        supplies the rest.
+        supplies the rest. An omission counts only for the operation's own schemes: a client-wide
+        `{"Authorization": Omit()}` for a gateway that adds a bearer token says nothing about an
+        operation that needs an API key header, which is still refused before it is sent.
         """
         locations = self._auth_locations
         selected = self._select_auth(security)
         selected_headers = {name.lower(): value for name, value in selected.headers.items()}
+        operation_headers = {
+            name
+            for alternative in security
+            for scheme in alternative
+            for name in locations.scheme_headers.get(scheme, frozenset())
+        }
         return (
             any(
                 name.lower() in locations.headers and value and selected_headers.get(name.lower()) != value
                 for name, value in headers.items()
             )
-            or any(
-                name.lower() in locations.headers and isinstance(value, Omit) for name, value in custom_headers.items()
-            )
+            or any(self._header_omitted(name, custom_headers) for name in operation_headers)
             or any(
                 params.get(name) is not None and params.get(name) != selected.query.get(name)
                 for name in locations.query
@@ -1114,7 +1196,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
                 **self._select_auth(options.security).headers,
                 **self._custom_headers,
             }
-        headers_dict = _merge_mappings(default_headers, custom_headers)
+        headers_dict = self._without_omitted(_merge_mappings(default_headers, custom_headers), custom_headers)
         if options.security is None:
             # The client-wide check that some credential is configured.
             self._validate_headers(headers_dict, custom_headers, params, cookies)
@@ -1139,18 +1221,32 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         if idempotency_header and options.idempotency_key and idempotency_header not in headers:
             headers[idempotency_header] = options.idempotency_key
 
-        # Don't set these headers if they were already set or removed by the caller. We check
-        # `custom_headers`, which can contain `Omit()`, instead of `headers` to account for the removal case.
+        timeout = self.timeout if isinstance(options.timeout, NotGiven) else options.timeout
+        headers.update(self._attempt_headers(custom_headers, timeout=timeout, retries_taken=retries_taken))
+
+        return headers
+
+    def _attempt_headers(
+        self,
+        custom_headers: Mapping[str, object],
+        *,
+        timeout: float | Timeout | None,
+        retries_taken: int,
+    ) -> Dict[str, str]:
+        """The headers each attempt of a request to this API adds: its retry count and its read timeout.
+
+        Neither is added when the request's own headers (`custom_headers`, the call's) name it, set or
+        removed: `custom_headers` can hold `Omit()`, so it is checked rather than the merged headers.
+        """
+        headers: Dict[str, str] = {}
         lower_custom_headers = [header.lower() for header in custom_headers]
         if "x-scalar-retry-count" not in lower_custom_headers:
             headers["x-scalar-retry-count"] = str(retries_taken)
         if "x-scalar-read-timeout" not in lower_custom_headers:
-            timeout = self.timeout if isinstance(options.timeout, NotGiven) else options.timeout
             if isinstance(timeout, Timeout):
                 timeout = timeout.read
             if timeout is not None:
                 headers["x-scalar-read-timeout"] = str(timeout)
-
         return headers
 
     def _prepare_url(self, url: str) -> URL:
@@ -1602,7 +1698,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
         max_retries: int = DEFAULT_MAX_RETRIES,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
-        custom_headers: Mapping[str, str] | None = None,
+        custom_headers: Mapping[str, str | Omit] | None = None,
         custom_query: Mapping[str, object] | None = None,
         _strict_response_validation: bool,
         **kwargs: Any,
@@ -2255,7 +2351,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
         max_retries: int = DEFAULT_MAX_RETRIES,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
-        custom_headers: Mapping[str, str] | None = None,
+        custom_headers: Mapping[str, str | Omit] | None = None,
         custom_query: Mapping[str, object] | None = None,
         **kwargs: Any,
     ) -> None:
