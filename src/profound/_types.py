@@ -125,6 +125,7 @@ class RequestOptions(TypedDict, total=False):
     idempotency_key: str
     follow_redirects: bool
     security: SecurityOptions
+    body_option_reserved: Sequence[str]
 
 
 # Sentinel class used until PEP 0661 is accepted

@@ -17,6 +17,7 @@ class Data(BaseModel):
     """Analysis types assigned to this prompt. `sentiment_v2` is current sentiment, the same as the `sentiment` input."""
 
     prompt_type: Optional[str] = None
+    """Deprecated."""
 
     prompt: str
 

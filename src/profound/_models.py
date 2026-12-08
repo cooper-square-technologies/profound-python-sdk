@@ -14,6 +14,7 @@ from typing import (
     Callable,
     Iterable,
     Optional,
+    Sequence,
     AsyncIterable,
     cast,
 )
@@ -116,8 +117,14 @@ class BaseModel(pydantic.BaseModel):
         class Config(pydantic.BaseConfig):  # pyright: ignore[reportDeprecated]
             extra: Any = pydantic.Extra.allow  # type: ignore
     else:
+        # `protected_namespaces=()`: API fields such as `model_type` or `model_dump_mode` are wire data,
+        # not pydantic API, and the default namespaces (`model_` before 2.10, `model_dump`/`model_validate`
+        # since) would warn on them at import. Fields that do shadow a BaseModel attribute are renamed
+        # by the generator instead.
         model_config: ClassVar[ConfigDict] = ConfigDict(
-            extra="allow", defer_build=coerce_boolean(os.environ.get("DEFER_PYDANTIC_BUILD", "true"))
+            extra="allow",
+            defer_build=coerce_boolean(os.environ.get("DEFER_PYDANTIC_BUILD", "true")),
+            protected_namespaces=(),
         )
 
     def to_dict(
@@ -588,6 +595,12 @@ def construct_type(*, value: object, type_: object, metadata: Optional[List[Any]
     else:
         meta = tuple()
 
+    # a use site can tag a `TypeAliasType` from outside (`Annotated[Alias, PropertyInfo(...)]`), so the
+    # alias may only surface once the `Annotated` is gone
+    if original_type is None and is_type_alias_type(type_):
+        original_type = type_  # type: ignore[unreachable]
+        type_ = type_.__value__  # type: ignore[unreachable]
+
     # we need to use the origin class for any types that are subscripted generics
     # e.g. Dict[str, object]
     origin = get_origin(type_) or type_
@@ -896,6 +909,7 @@ class FinalRequestOptionsInput(TypedDict, total=False):
     extra_json: AnyMapping
     follow_redirects: bool
     security: SecurityOptions
+    body_option_reserved: Sequence[str]
 
 
 @final
@@ -911,6 +925,10 @@ class FinalRequestOptions(pydantic.BaseModel):
     post_parser: Union[Callable[[Any], Any], NotGiven] = NotGiven()
     follow_redirects: Union[bool, None] = None
     security: Union[SecurityOptions, None] = None
+    # Whether the request body takes the client's body options (`sendAsBodyParam`): `None` when it
+    # takes none (no body, or a text, binary or raw one), else the wire names never filled from one
+    # (a multipart body's file parts, set or not), which the body itself owns.
+    body_option_reserved: Union[Sequence[str], None] = None
 
     content: Union[bytes, bytearray, IO[bytes], Iterable[bytes], AsyncIterable[bytes], None] = None
     # It should be noted that we cannot use `json` here as that would override

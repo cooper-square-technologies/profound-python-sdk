@@ -49,7 +49,11 @@ class Prompt(TypedDict, total=False):
     """Analysis types: 'visibility', 'sentiment', 'accuracy'. Defaults to ['visibility']."""
 
     prompt_type: Optional[str]
-    """Deprecated. Use analysis_types instead. 'Visibility' or 'Sentiment'."""
+    """
+    Deprecated. Use analysis_types instead. 'Visibility' or 'Sentiment'.
+    
+    Deprecated.
+    """
 
     asset: Optional[IDOrNameParam]
     """Required for Sentiment prompts. The brand asset to evaluate."""

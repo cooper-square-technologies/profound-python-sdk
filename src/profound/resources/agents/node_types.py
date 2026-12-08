@@ -39,6 +39,7 @@ class NodeTypesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> NodeTypeListResponse:
         """
         List the node types available for building agents.
@@ -52,6 +53,7 @@ class NodeTypesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             NodeTypeListResponse: Successful Response
@@ -64,7 +66,11 @@ class NodeTypesResource(SyncAPIResource):
         return self._get(
             "/v1/agents/node-types",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NodeTypeListResponse,
         )
@@ -79,6 +85,7 @@ class NodeTypesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> NodeTypeRetrieveSchemaResponse:
         """
         Retrieve the JSON schema for a single node type.
@@ -92,6 +99,7 @@ class NodeTypesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             NodeTypeRetrieveSchemaResponse: Successful Response
@@ -108,7 +116,11 @@ class NodeTypesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/agents/node-types/{node_type}/schema", **{"node_type": node_type}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NodeTypeRetrieveSchemaResponse,
         )
@@ -132,6 +144,7 @@ class AsyncNodeTypesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> NodeTypeListResponse:
         """
         List the node types available for building agents.
@@ -145,6 +158,7 @@ class AsyncNodeTypesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             NodeTypeListResponse: Successful Response
@@ -157,7 +171,11 @@ class AsyncNodeTypesResource(AsyncAPIResource):
         return await self._get(
             "/v1/agents/node-types",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NodeTypeListResponse,
         )
@@ -172,6 +190,7 @@ class AsyncNodeTypesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> NodeTypeRetrieveSchemaResponse:
         """
         Retrieve the JSON schema for a single node type.
@@ -185,6 +204,7 @@ class AsyncNodeTypesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             NodeTypeRetrieveSchemaResponse: Successful Response
@@ -201,7 +221,11 @@ class AsyncNodeTypesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/agents/node-types/{node_type}/schema", **{"node_type": node_type}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=NodeTypeRetrieveSchemaResponse,
         )

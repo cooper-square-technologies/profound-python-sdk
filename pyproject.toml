@@ -8,6 +8,14 @@ authors = [
   { name = "Profound", email = "support@tryprofound.com" },
 ]
 requires-python = ">= 3.9"
+classifiers = [
+  "Typing :: Typed",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
   "certifi>=2026.10.18",
   "httpx>=0.23.0, <1",

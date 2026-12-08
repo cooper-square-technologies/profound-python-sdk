@@ -53,6 +53,7 @@ class PromptsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PromptAnswersResponse:
         """
         Get Answers
@@ -68,6 +69,7 @@ class PromptsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PromptAnswersResponse: Successful Response
@@ -95,7 +97,11 @@ class PromptsResource(SyncAPIResource):
                 prompt_answers_params.PromptAnswersParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PromptAnswersResponse,
         )
@@ -140,6 +146,7 @@ class PromptsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PromptAnswersV2Response:
         """
         Query Answers V2
@@ -157,6 +164,7 @@ class PromptsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PromptAnswersV2Response: Successful Response
@@ -186,7 +194,11 @@ class PromptsResource(SyncAPIResource):
                 prompt_answers_v2_params.PromptAnswersV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PromptAnswersV2Response,
         )
@@ -231,6 +243,7 @@ class PromptsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[PromptStreamAnswersV2Response]:
         """
         Stream Answers V2
@@ -248,6 +261,7 @@ class PromptsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[PromptStreamAnswersV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -281,7 +295,11 @@ class PromptsResource(SyncAPIResource):
                 prompt_stream_answers_v2_params.PromptStreamAnswersV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PromptStreamAnswersV2Response,
             stream=True,
@@ -313,6 +331,7 @@ class AsyncPromptsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PromptAnswersResponse:
         """
         Get Answers
@@ -328,6 +347,7 @@ class AsyncPromptsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PromptAnswersResponse: Successful Response
@@ -355,7 +375,11 @@ class AsyncPromptsResource(AsyncAPIResource):
                 prompt_answers_params.PromptAnswersParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PromptAnswersResponse,
         )
@@ -400,6 +424,7 @@ class AsyncPromptsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> PromptAnswersV2Response:
         """
         Query Answers V2
@@ -417,6 +442,7 @@ class AsyncPromptsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             PromptAnswersV2Response: Successful Response
@@ -446,7 +472,11 @@ class AsyncPromptsResource(AsyncAPIResource):
                 prompt_answers_v2_params.PromptAnswersV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PromptAnswersV2Response,
         )
@@ -491,6 +521,7 @@ class AsyncPromptsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[PromptStreamAnswersV2Response]:
         """
         Stream Answers V2
@@ -508,6 +539,7 @@ class AsyncPromptsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[PromptStreamAnswersV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -541,7 +573,11 @@ class AsyncPromptsResource(AsyncAPIResource):
                 prompt_stream_answers_v2_params.PromptStreamAnswersV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=PromptStreamAnswersV2Response,
             stream=True,

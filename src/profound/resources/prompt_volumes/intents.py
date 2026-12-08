@@ -50,6 +50,7 @@ class IntentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> IntentOnTheFlyResponse:
         """
         Intent shares for one keyword across the requested cohort weeks.
@@ -68,6 +69,7 @@ class IntentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             IntentOnTheFlyResponse: Successful Response
@@ -96,7 +98,11 @@ class IntentsResource(SyncAPIResource):
                 intent_on_the_fly_params.IntentOnTheFlyParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=IntentOnTheFlyResponse,
         )
@@ -126,6 +132,7 @@ class AsyncIntentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> IntentOnTheFlyResponse:
         """
         Intent shares for one keyword across the requested cohort weeks.
@@ -144,6 +151,7 @@ class AsyncIntentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             IntentOnTheFlyResponse: Successful Response
@@ -172,7 +180,11 @@ class AsyncIntentsResource(AsyncAPIResource):
                 intent_on_the_fly_params.IntentOnTheFlyParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=IntentOnTheFlyResponse,
         )

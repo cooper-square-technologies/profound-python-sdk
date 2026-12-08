@@ -92,6 +92,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateOverviewResponse:
         """
         Accuracy Overview
@@ -122,6 +123,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateOverviewResponse: Successful Response
@@ -170,7 +172,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_overview_params.AccuracyCreateOverviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateOverviewResponse,
         )
@@ -214,6 +220,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateBreakdownResponse:
         """
         Accuracy Breakdown
@@ -251,6 +258,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateBreakdownResponse: Successful Response
@@ -310,7 +318,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_breakdown_params.AccuracyCreateBreakdownParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateBreakdownResponse,
         )
@@ -328,6 +340,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateCitationAnalysisResponse:
         """
         Accuracy Citation Analysis
@@ -341,6 +354,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateCitationAnalysisResponse: Successful Response
@@ -367,7 +381,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_citation_analysis_params.AccuracyCreateCitationAnalysisParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateCitationAnalysisResponse,
         )
@@ -384,6 +402,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateTopicIDsResponse:
         """
         Accuracy Topic Ids
@@ -396,6 +415,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateTopicIDsResponse: Successful Response
@@ -420,7 +440,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_topic_ids_params.AccuracyCreateTopicIDsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateTopicIDsResponse,
         )
@@ -459,6 +483,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateInaccurateThemesResponse:
         """
         Accuracy Inaccurate Themes
@@ -493,6 +518,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateInaccurateThemesResponse: Successful Response
@@ -549,7 +575,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_inaccurate_themes_params.AccuracyCreateInaccurateThemesParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateInaccurateThemesResponse,
         )
@@ -590,6 +620,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateInaccurateClustersResponse:
         """
         Accuracy Inaccurate Clusters
@@ -626,6 +657,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateInaccurateClustersResponse: Successful Response
@@ -685,7 +717,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_inaccurate_clusters_params.AccuracyCreateInaccurateClustersParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateInaccurateClustersResponse,
         )
@@ -719,6 +755,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateInaccuracyDriversResponse:
         """
         Accuracy Inaccuracy Drivers
@@ -748,6 +785,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateInaccuracyDriversResponse: Successful Response
@@ -795,7 +833,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_inaccuracy_drivers_params.AccuracyCreateInaccuracyDriversParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateInaccuracyDriversResponse,
         )
@@ -829,6 +871,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateTopInaccurateClaimsResponse:
         """
         Accuracy Top Inaccurate Claims
@@ -858,6 +901,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateTopInaccurateClaimsResponse: Successful Response
@@ -905,7 +949,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_top_inaccurate_claims_params.AccuracyCreateTopInaccurateClaimsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateTopInaccurateClaimsResponse,
         )
@@ -940,6 +988,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClaimBreakdownResponse:
         """
         Accuracy Claim Breakdown
@@ -970,6 +1019,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClaimBreakdownResponse: Successful Response
@@ -1019,7 +1069,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_claim_breakdown_params.AccuracyCreateClaimBreakdownParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClaimBreakdownResponse,
         )
@@ -1057,6 +1111,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClaimCitationsResponse:
         """
         Accuracy Claim Citations
@@ -1090,6 +1145,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClaimCitationsResponse: Successful Response
@@ -1144,7 +1200,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_claim_citations_params.AccuracyCreateClaimCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClaimCitationsResponse,
         )
@@ -1180,6 +1240,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClusterExampleRunsResponse:
         """
         Accuracy Cluster Example Runs
@@ -1211,6 +1272,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClusterExampleRunsResponse: Successful Response
@@ -1262,7 +1324,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_cluster_example_runs_params.AccuracyCreateClusterExampleRunsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClusterExampleRunsResponse,
         )
@@ -1278,6 +1344,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClusterVerificationPairsResponse:
         """
         Accuracy Cluster Verification Pairs
@@ -1289,6 +1356,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClusterVerificationPairsResponse: Successful Response
@@ -1311,7 +1379,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_cluster_verification_pairs_params.AccuracyCreateClusterVerificationPairsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClusterVerificationPairsResponse,
         )
@@ -1326,6 +1398,7 @@ class AccuracyResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateFactcheckSetupStatusResponse:
         """
         Accuracy Factcheck Setup Status
@@ -1336,6 +1409,7 @@ class AccuracyResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateFactcheckSetupStatusResponse: Successful Response
@@ -1354,7 +1428,11 @@ class AccuracyResource(SyncAPIResource):
                 accuracy_create_factcheck_setup_status_params.AccuracyCreateFactcheckSetupStatusParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateFactcheckSetupStatusResponse,
         )
@@ -1399,6 +1477,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateOverviewResponse:
         """
         Accuracy Overview
@@ -1429,6 +1508,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateOverviewResponse: Successful Response
@@ -1477,7 +1557,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_overview_params.AccuracyCreateOverviewParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateOverviewResponse,
         )
@@ -1521,6 +1605,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateBreakdownResponse:
         """
         Accuracy Breakdown
@@ -1558,6 +1643,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateBreakdownResponse: Successful Response
@@ -1617,7 +1703,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_breakdown_params.AccuracyCreateBreakdownParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateBreakdownResponse,
         )
@@ -1635,6 +1725,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateCitationAnalysisResponse:
         """
         Accuracy Citation Analysis
@@ -1648,6 +1739,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateCitationAnalysisResponse: Successful Response
@@ -1674,7 +1766,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_citation_analysis_params.AccuracyCreateCitationAnalysisParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateCitationAnalysisResponse,
         )
@@ -1691,6 +1787,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateTopicIDsResponse:
         """
         Accuracy Topic Ids
@@ -1703,6 +1800,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateTopicIDsResponse: Successful Response
@@ -1727,7 +1825,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_topic_ids_params.AccuracyCreateTopicIDsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateTopicIDsResponse,
         )
@@ -1766,6 +1868,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateInaccurateThemesResponse:
         """
         Accuracy Inaccurate Themes
@@ -1800,6 +1903,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateInaccurateThemesResponse: Successful Response
@@ -1856,7 +1960,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_inaccurate_themes_params.AccuracyCreateInaccurateThemesParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateInaccurateThemesResponse,
         )
@@ -1897,6 +2005,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateInaccurateClustersResponse:
         """
         Accuracy Inaccurate Clusters
@@ -1933,6 +2042,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateInaccurateClustersResponse: Successful Response
@@ -1992,7 +2102,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_inaccurate_clusters_params.AccuracyCreateInaccurateClustersParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateInaccurateClustersResponse,
         )
@@ -2026,6 +2140,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateInaccuracyDriversResponse:
         """
         Accuracy Inaccuracy Drivers
@@ -2055,6 +2170,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateInaccuracyDriversResponse: Successful Response
@@ -2102,7 +2218,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_inaccuracy_drivers_params.AccuracyCreateInaccuracyDriversParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateInaccuracyDriversResponse,
         )
@@ -2136,6 +2256,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateTopInaccurateClaimsResponse:
         """
         Accuracy Top Inaccurate Claims
@@ -2165,6 +2286,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateTopInaccurateClaimsResponse: Successful Response
@@ -2212,7 +2334,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_top_inaccurate_claims_params.AccuracyCreateTopInaccurateClaimsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateTopInaccurateClaimsResponse,
         )
@@ -2247,6 +2373,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClaimBreakdownResponse:
         """
         Accuracy Claim Breakdown
@@ -2277,6 +2404,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClaimBreakdownResponse: Successful Response
@@ -2326,7 +2454,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_claim_breakdown_params.AccuracyCreateClaimBreakdownParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClaimBreakdownResponse,
         )
@@ -2364,6 +2496,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClaimCitationsResponse:
         """
         Accuracy Claim Citations
@@ -2397,6 +2530,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClaimCitationsResponse: Successful Response
@@ -2451,7 +2585,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_claim_citations_params.AccuracyCreateClaimCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClaimCitationsResponse,
         )
@@ -2487,6 +2625,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClusterExampleRunsResponse:
         """
         Accuracy Cluster Example Runs
@@ -2518,6 +2657,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClusterExampleRunsResponse: Successful Response
@@ -2569,7 +2709,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_cluster_example_runs_params.AccuracyCreateClusterExampleRunsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClusterExampleRunsResponse,
         )
@@ -2585,6 +2729,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateClusterVerificationPairsResponse:
         """
         Accuracy Cluster Verification Pairs
@@ -2596,6 +2741,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateClusterVerificationPairsResponse: Successful Response
@@ -2618,7 +2764,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_cluster_verification_pairs_params.AccuracyCreateClusterVerificationPairsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateClusterVerificationPairsResponse,
         )
@@ -2633,6 +2783,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AccuracyCreateFactcheckSetupStatusResponse:
         """
         Accuracy Factcheck Setup Status
@@ -2643,6 +2794,7 @@ class AsyncAccuracyResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AccuracyCreateFactcheckSetupStatusResponse: Successful Response
@@ -2661,7 +2813,11 @@ class AsyncAccuracyResource(AsyncAPIResource):
                 accuracy_create_factcheck_setup_status_params.AccuracyCreateFactcheckSetupStatusParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AccuracyCreateFactcheckSetupStatusResponse,
         )
