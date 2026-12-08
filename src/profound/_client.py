@@ -24,8 +24,10 @@ from ._types import (
 from ._utils import is_given, is_mapping_t, get_async_library
 from ._compat import cached_property
 from ._exceptions import APIStatusError
+from ._models import SecurityOptions
 from ._base_client import (
-    DEFAULT_MAX_RETRIES,
+    AuthLocations,
+    SchemeCredentials,
     SyncAPIClient,
     AsyncAPIClient,
 )
@@ -95,11 +97,16 @@ class Profound(SyncAPIClient):
         environment: Literal["production", "development"] | NotGiven = not_given,
         base_url: str | httpx.URL | None | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
-        default_headers: Mapping[str, str] | None = None,
+        max_retries: int | NotGiven = not_given,
+        default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
-        # We provide a `DefaultHttpxClient` class that you can pass to retain the default values we use for `limits`, `timeout` & `follow_redirects`.
+        # We provide a `DefaultHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
+        # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#client) for more details.
         http_client: httpx.Client | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -155,7 +162,9 @@ class Profound(SyncAPIClient):
                 colon = line.find(":")
                 if colon >= 0:
                     parsed[line[:colon].strip()] = line[colon + 1 :].strip()
-            default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
+            given = default_headers if is_mapping_t(default_headers) else {}
+            given_names = {name.lower() for name in given}
+            default_headers = {**{k: v for k, v in parsed.items() if k.lower() not in given_names}, **given}
         super().__init__(
             version=__version__,
             base_url=base_url,
@@ -257,14 +266,32 @@ class Profound(SyncAPIClient):
         }
 
     @override
-    def _auth_query(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_query(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).query
         return {}
 
     @override
-    def _auth_cookies(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_cookies(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).cookies
         return {}
+
+    @property
+    @override
+    def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
+        return {
+            "BearerAuth": SchemeCredentials(headers=self._access_token_header_auth),
+            "APIKeyHeader": SchemeCredentials(headers=self._api_key_header_auth),
+        }
+
+    @property
+    @override
+    def _auth_locations(self) -> AuthLocations:
+        return AuthLocations(
+            headers=frozenset({"authorization", "x-api-key"}),
+            scheme_headers={"BearerAuth": frozenset({"authorization"}), "APIKeyHeader": frozenset({"x-api-key"})},
+        )
 
     @property
     def _access_token_header_auth(self) -> dict[str, str]:
@@ -297,13 +324,9 @@ class Profound(SyncAPIClient):
         params: Mapping[str, object],
         cookies: Mapping[str, str],
     ) -> None:
-        if headers.get("Authorization"):
+        if self._header_given("Authorization", headers, custom_headers):
             return
-        if isinstance(custom_headers.get("Authorization"), Omit):
-            return
-        if headers.get("X-API-Key"):
-            return
-        if isinstance(custom_headers.get("X-API-Key"), Omit):
+        if self._header_given("X-API-Key", headers, custom_headers):
             return
         raise TypeError(
             '"Could not resolve authentication method. Expected either access_token or api_key to be set. Or for one of the `Authorization` or `X-API-Key` headers to be explicitly omitted"'
@@ -319,8 +342,8 @@ class Profound(SyncAPIClient):
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
         max_retries: int | NotGiven = not_given,
-        default_headers: Mapping[str, str] | None = None,
-        set_default_headers: Mapping[str, str] | None = None,
+        default_headers: Mapping[str, str | Omit] | None = None,
+        set_default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         set_default_query: Mapping[str, object] | None = None,
         _extra_kwargs: Mapping[str, Any] = {},
@@ -332,7 +355,8 @@ class Profound(SyncAPIClient):
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
         headers = self._custom_headers
         if default_headers is not None:
-            headers = {**headers, **default_headers}
+            replaced = {name.lower() for name in default_headers}
+            headers = {**{k: v for k, v in headers.items() if k.lower() not in replaced}, **default_headers}
         elif set_default_headers is not None:
             headers = set_default_headers
         params = self._custom_query
@@ -352,7 +376,9 @@ class Profound(SyncAPIClient):
             base_url=copied_base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,
@@ -397,11 +423,16 @@ class AsyncProfound(AsyncAPIClient):
         environment: Literal["production", "development"] | NotGiven = not_given,
         base_url: str | httpx.URL | None | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
-        default_headers: Mapping[str, str] | None = None,
+        max_retries: int | NotGiven = not_given,
+        default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
-        # We provide a `DefaultAsyncHttpxClient` class that you can pass to retain the default values we use for `limits`, `timeout` & `follow_redirects`.
+        # We provide a `DefaultAsyncHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
+        # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#asyncclient) for more details.
         http_client: httpx.AsyncClient | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -457,7 +488,9 @@ class AsyncProfound(AsyncAPIClient):
                 colon = line.find(":")
                 if colon >= 0:
                     parsed[line[:colon].strip()] = line[colon + 1 :].strip()
-            default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
+            given = default_headers if is_mapping_t(default_headers) else {}
+            given_names = {name.lower() for name in given}
+            default_headers = {**{k: v for k, v in parsed.items() if k.lower() not in given_names}, **given}
         super().__init__(
             version=__version__,
             base_url=base_url,
@@ -559,14 +592,32 @@ class AsyncProfound(AsyncAPIClient):
         }
 
     @override
-    def _auth_query(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_query(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).query
         return {}
 
     @override
-    def _auth_cookies(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_cookies(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).cookies
         return {}
+
+    @property
+    @override
+    def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
+        return {
+            "BearerAuth": SchemeCredentials(headers=self._access_token_header_auth),
+            "APIKeyHeader": SchemeCredentials(headers=self._api_key_header_auth),
+        }
+
+    @property
+    @override
+    def _auth_locations(self) -> AuthLocations:
+        return AuthLocations(
+            headers=frozenset({"authorization", "x-api-key"}),
+            scheme_headers={"BearerAuth": frozenset({"authorization"}), "APIKeyHeader": frozenset({"x-api-key"})},
+        )
 
     @property
     def _access_token_header_auth(self) -> dict[str, str]:
@@ -599,13 +650,9 @@ class AsyncProfound(AsyncAPIClient):
         params: Mapping[str, object],
         cookies: Mapping[str, str],
     ) -> None:
-        if headers.get("Authorization"):
+        if self._header_given("Authorization", headers, custom_headers):
             return
-        if isinstance(custom_headers.get("Authorization"), Omit):
-            return
-        if headers.get("X-API-Key"):
-            return
-        if isinstance(custom_headers.get("X-API-Key"), Omit):
+        if self._header_given("X-API-Key", headers, custom_headers):
             return
         raise TypeError(
             '"Could not resolve authentication method. Expected either access_token or api_key to be set. Or for one of the `Authorization` or `X-API-Key` headers to be explicitly omitted"'
@@ -621,8 +668,8 @@ class AsyncProfound(AsyncAPIClient):
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
         max_retries: int | NotGiven = not_given,
-        default_headers: Mapping[str, str] | None = None,
-        set_default_headers: Mapping[str, str] | None = None,
+        default_headers: Mapping[str, str | Omit] | None = None,
+        set_default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         set_default_query: Mapping[str, object] | None = None,
         _extra_kwargs: Mapping[str, Any] = {},
@@ -634,7 +681,8 @@ class AsyncProfound(AsyncAPIClient):
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
         headers = self._custom_headers
         if default_headers is not None:
-            headers = {**headers, **default_headers}
+            replaced = {name.lower() for name in default_headers}
+            headers = {**{k: v for k, v in headers.items() if k.lower() not in replaced}, **default_headers}
         elif set_default_headers is not None:
             headers = set_default_headers
         params = self._custom_query
@@ -654,7 +702,9 @@ class AsyncProfound(AsyncAPIClient):
             base_url=copied_base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,

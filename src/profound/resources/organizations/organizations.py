@@ -65,6 +65,7 @@ class OrganizationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationRegionsResponse:
         """
         Get the organization regions.
@@ -75,6 +76,7 @@ class OrganizationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationRegionsResponse: Successful Response
@@ -91,6 +93,7 @@ class OrganizationsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_ids": organization_ids}, organization_regions_params.OrganizationRegionsParams
                 ),
@@ -107,6 +110,7 @@ class OrganizationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationModelsResponse:
         """
         Get the organization models.
@@ -116,6 +120,7 @@ class OrganizationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationModelsResponse: Successful Response
@@ -128,7 +133,11 @@ class OrganizationsResource(SyncAPIResource):
         return self._get(
             "/v1/org/models",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OrganizationModelsResponse,
         )
@@ -143,6 +152,7 @@ class OrganizationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationDomainsResponse:
         """
         Get the organization domains.
@@ -153,6 +163,7 @@ class OrganizationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationDomainsResponse: Successful Response
@@ -169,6 +180,7 @@ class OrganizationsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_ids": organization_ids}, organization_domains_params.OrganizationDomainsParams
                 ),
@@ -186,6 +198,7 @@ class OrganizationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationListAssetsResponse:
         """
         Get the organization assets, one row per (asset, organization) pair.
@@ -199,6 +212,7 @@ class OrganizationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationListAssetsResponse: Successful Response
@@ -215,6 +229,7 @@ class OrganizationsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_ids": organization_ids}, organization_list_assets_params.OrganizationListAssetsParams
                 ),
@@ -232,6 +247,7 @@ class OrganizationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationGetPersonasResponse:
         """
         Get the organization personas, one row per (persona, organization) pair.
@@ -246,13 +262,14 @@ class OrganizationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationGetPersonasResponse: Successful Response
 
         Example:
             ```python
-            organization = client.organizations.get_personas()
+            organization_personas_with_categories = client.organizations.get_personas()
             ```
         """
         return self._get(
@@ -262,6 +279,7 @@ class OrganizationsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_ids": organization_ids},
                     organization_get_personas_params.OrganizationGetPersonasParams,
@@ -279,6 +297,7 @@ class OrganizationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationListResponse:
         """
         Return every organization the caller's API key grants access to. Use this to discover organization IDs before calling endpoints that accept an `organization_id` filter.
@@ -288,6 +307,7 @@ class OrganizationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationListResponse: Successful Response
@@ -300,7 +320,11 @@ class OrganizationsResource(SyncAPIResource):
         return self._get(
             "/v1/org",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OrganizationListResponse,
         )
@@ -329,6 +353,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationRegionsResponse:
         """
         Get the organization regions.
@@ -339,6 +364,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationRegionsResponse: Successful Response
@@ -355,6 +381,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_ids": organization_ids}, organization_regions_params.OrganizationRegionsParams
                 ),
@@ -371,6 +398,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationModelsResponse:
         """
         Get the organization models.
@@ -380,6 +408,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationModelsResponse: Successful Response
@@ -392,7 +421,11 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         return await self._get(
             "/v1/org/models",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OrganizationModelsResponse,
         )
@@ -407,6 +440,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationDomainsResponse:
         """
         Get the organization domains.
@@ -417,6 +451,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationDomainsResponse: Successful Response
@@ -433,6 +468,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_ids": organization_ids}, organization_domains_params.OrganizationDomainsParams
                 ),
@@ -450,6 +486,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationListAssetsResponse:
         """
         Get the organization assets, one row per (asset, organization) pair.
@@ -463,6 +500,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationListAssetsResponse: Successful Response
@@ -479,6 +517,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_ids": organization_ids}, organization_list_assets_params.OrganizationListAssetsParams
                 ),
@@ -496,6 +535,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationGetPersonasResponse:
         """
         Get the organization personas, one row per (persona, organization) pair.
@@ -510,13 +550,14 @@ class AsyncOrganizationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationGetPersonasResponse: Successful Response
 
         Example:
             ```python
-            organization = await client.organizations.get_personas()
+            organization_personas_with_categories = await client.organizations.get_personas()
             ```
         """
         return await self._get(
@@ -526,6 +567,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_ids": organization_ids},
                     organization_get_personas_params.OrganizationGetPersonasParams,
@@ -543,6 +585,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OrganizationListResponse:
         """
         Return every organization the caller's API key grants access to. Use this to discover organization IDs before calling endpoints that accept an `organization_id` filter.
@@ -552,6 +595,7 @@ class AsyncOrganizationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OrganizationListResponse: Successful Response
@@ -564,7 +608,11 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         return await self._get(
             "/v1/org",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OrganizationListResponse,
         )

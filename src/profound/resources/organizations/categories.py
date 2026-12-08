@@ -60,9 +60,13 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryListResponse:
         """
-        Get the organization categories, one row per (category, organization) pair.
+        Get categories, one row per (category, organization) pair.
+
+        Super-org members discover all categories regardless of organization_ids, including
+        categories with no organization association (organization is null).
 
         Args:
             organization_ids: Restrict results to one or more organizations the caller belongs to. Repeat the parameter to target multiple orgs (e.g. `?organization_ids=<id1>&organization_ids=<id2>`). Omit to return data from every organization the caller has access to.
@@ -70,6 +74,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryListResponse: Successful Response
@@ -86,6 +91,7 @@ class CategoriesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"organization_ids": organization_ids}, category_list_params.CategoryListParams),
             ),
             cast_to=CategoryListResponse,
@@ -101,6 +107,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryTopicsResponse:
         """
         Get the topics for a specific category.
@@ -111,6 +118,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryTopicsResponse: Successful Response
@@ -127,7 +135,11 @@ class CategoriesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/org/categories/{category_id}/topics", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryTopicsResponse,
         )
@@ -142,6 +154,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryTagsResponse:
         """
         Get the tags for a specific category.
@@ -152,6 +165,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryTagsResponse: Successful Response
@@ -168,7 +182,11 @@ class CategoriesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/org/categories/{category_id}/tags", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryTagsResponse,
         )
@@ -181,7 +199,7 @@ class CategoriesResource(SyncAPIResource):
         cursor: Optional[str] | Omit = omit,
         order_by: Literal["created_at", "prompt"] | Omit = omit,
         order_dir: Literal["asc", "desc"] | Omit = omit,
-        analysis_type: List[Literal["visibility", "sentiment", "sentiment_v2", "accuracy"]] | Omit = omit,
+        analysis_type: List[Literal["visibility", "sentiment", "accuracy"]] | Omit = omit,
         prompt_type: List[Literal["visibility", "sentiment"]] | Omit = omit,
         status: List[Literal["active", "disabled"]] | Omit = omit,
         topic_id: SequenceNotStr[str] | Omit = omit,
@@ -195,6 +213,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryPromptsResponse:
         """
         Retrieve prompts in a category with optional filtering by type, topic, tag, region, platform, or persona. Supports cursor-based pagination.
@@ -217,6 +236,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryPromptsResponse: Successful Response
@@ -241,6 +261,7 @@ class CategoriesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {
                         "limit": limit,
@@ -272,6 +293,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryAssetsResponse:
         """
         Get Category Assets
@@ -282,6 +304,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryAssetsResponse: Successful Response
@@ -298,7 +321,11 @@ class CategoriesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/org/categories/{category_id}/assets", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryAssetsResponse,
         )
@@ -313,6 +340,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryGetCategoryPersonasResponse:
         """
         Get Category Personas
@@ -323,13 +351,14 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryGetCategoryPersonasResponse: Successful Response
 
         Example:
             ```python
-            category = client.organizations.categories.get_category_personas(
+            category_personas = client.organizations.categories.get_category_personas(
                 category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
             ```
@@ -339,7 +368,11 @@ class CategoriesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/org/categories/{category_id}/personas", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryGetCategoryPersonasResponse,
         )
@@ -356,6 +389,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryCreatePromptsResponse:
         """
         Create one or more prompts in a category. Topics and tags are auto-created if referenced by name and not yet existing. Use dry_run to preview without persisting.
@@ -368,6 +402,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryCreatePromptsResponse: Successful Response
@@ -395,7 +430,11 @@ class CategoriesResource(SyncAPIResource):
                 category_create_prompts_params.CategoryCreatePromptsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryCreatePromptsResponse,
         )
@@ -412,6 +451,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryUpdatePromptsResponse:
         """
         Update one or more existing prompts. Only provided fields are changed. Dimension fields (regions, platforms, personas, tags) replace the full set when provided. Use dry_run to preview without persisting.
@@ -424,6 +464,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryUpdatePromptsResponse: Successful Response
@@ -449,7 +490,11 @@ class CategoriesResource(SyncAPIResource):
                 category_update_prompts_params.CategoryUpdatePromptsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryUpdatePromptsResponse,
         )
@@ -467,6 +512,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryUpdatePromptStatusResponse:
         """
         Bulk-update the status of one or more prompts. Prompts already in the target status are skipped. Use dry_run to preview without persisting.
@@ -485,6 +531,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryUpdatePromptStatusResponse: Successful Response
@@ -512,7 +559,11 @@ class CategoriesResource(SyncAPIResource):
                 category_update_prompt_status_params.CategoryUpdatePromptStatusParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryUpdatePromptStatusResponse,
         )
@@ -527,6 +578,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryRetrieveRegionsResponse:
         """
         Get the regions for a specific category.
@@ -537,6 +589,7 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryRetrieveRegionsResponse: Successful Response
@@ -553,7 +606,11 @@ class CategoriesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/org/categories/{category_id}/regions", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryRetrieveRegionsResponse,
         )
@@ -568,6 +625,7 @@ class CategoriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryGetCitationCategoriesResponse:
         """
         Get the citation categories for a category: the built-in buckets plus any custom categories.
@@ -578,13 +636,14 @@ class CategoriesResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryGetCitationCategoriesResponse: Successful Response
 
         Example:
             ```python
-            category = client.organizations.categories.get_citation_categories(
+            citation_categories = client.organizations.categories.get_citation_categories(
                 category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
             ```
@@ -594,7 +653,11 @@ class CategoriesResource(SyncAPIResource):
         return self._get(
             path_template("/v1/org/categories/{category_id}/citation-categories", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryGetCitationCategoriesResponse,
         )
@@ -619,9 +682,13 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryListResponse:
         """
-        Get the organization categories, one row per (category, organization) pair.
+        Get categories, one row per (category, organization) pair.
+
+        Super-org members discover all categories regardless of organization_ids, including
+        categories with no organization association (organization is null).
 
         Args:
             organization_ids: Restrict results to one or more organizations the caller belongs to. Repeat the parameter to target multiple orgs (e.g. `?organization_ids=<id1>&organization_ids=<id2>`). Omit to return data from every organization the caller has access to.
@@ -629,6 +696,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryListResponse: Successful Response
@@ -645,6 +713,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_ids": organization_ids}, category_list_params.CategoryListParams
                 ),
@@ -662,6 +731,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryTopicsResponse:
         """
         Get the topics for a specific category.
@@ -672,6 +742,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryTopicsResponse: Successful Response
@@ -688,7 +759,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/org/categories/{category_id}/topics", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryTopicsResponse,
         )
@@ -703,6 +778,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryTagsResponse:
         """
         Get the tags for a specific category.
@@ -713,6 +789,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryTagsResponse: Successful Response
@@ -729,7 +806,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/org/categories/{category_id}/tags", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryTagsResponse,
         )
@@ -742,7 +823,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         cursor: Optional[str] | Omit = omit,
         order_by: Literal["created_at", "prompt"] | Omit = omit,
         order_dir: Literal["asc", "desc"] | Omit = omit,
-        analysis_type: List[Literal["visibility", "sentiment", "sentiment_v2", "accuracy"]] | Omit = omit,
+        analysis_type: List[Literal["visibility", "sentiment", "accuracy"]] | Omit = omit,
         prompt_type: List[Literal["visibility", "sentiment"]] | Omit = omit,
         status: List[Literal["active", "disabled"]] | Omit = omit,
         topic_id: SequenceNotStr[str] | Omit = omit,
@@ -756,6 +837,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryPromptsResponse:
         """
         Retrieve prompts in a category with optional filtering by type, topic, tag, region, platform, or persona. Supports cursor-based pagination.
@@ -778,6 +860,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryPromptsResponse: Successful Response
@@ -802,6 +885,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {
                         "limit": limit,
@@ -833,6 +917,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryAssetsResponse:
         """
         Get Category Assets
@@ -843,6 +928,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryAssetsResponse: Successful Response
@@ -859,7 +945,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/org/categories/{category_id}/assets", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryAssetsResponse,
         )
@@ -874,6 +964,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryGetCategoryPersonasResponse:
         """
         Get Category Personas
@@ -884,13 +975,14 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryGetCategoryPersonasResponse: Successful Response
 
         Example:
             ```python
-            category = await client.organizations.categories.get_category_personas(
+            category_personas = await client.organizations.categories.get_category_personas(
                 category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
             ```
@@ -900,7 +992,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/org/categories/{category_id}/personas", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryGetCategoryPersonasResponse,
         )
@@ -917,6 +1013,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryCreatePromptsResponse:
         """
         Create one or more prompts in a category. Topics and tags are auto-created if referenced by name and not yet existing. Use dry_run to preview without persisting.
@@ -929,6 +1026,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryCreatePromptsResponse: Successful Response
@@ -956,7 +1054,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
                 category_create_prompts_params.CategoryCreatePromptsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryCreatePromptsResponse,
         )
@@ -973,6 +1075,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryUpdatePromptsResponse:
         """
         Update one or more existing prompts. Only provided fields are changed. Dimension fields (regions, platforms, personas, tags) replace the full set when provided. Use dry_run to preview without persisting.
@@ -985,6 +1088,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryUpdatePromptsResponse: Successful Response
@@ -1010,7 +1114,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
                 category_update_prompts_params.CategoryUpdatePromptsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryUpdatePromptsResponse,
         )
@@ -1028,6 +1136,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryUpdatePromptStatusResponse:
         """
         Bulk-update the status of one or more prompts. Prompts already in the target status are skipped. Use dry_run to preview without persisting.
@@ -1046,6 +1155,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryUpdatePromptStatusResponse: Successful Response
@@ -1073,7 +1183,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
                 category_update_prompt_status_params.CategoryUpdatePromptStatusParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryUpdatePromptStatusResponse,
         )
@@ -1088,6 +1202,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryRetrieveRegionsResponse:
         """
         Get the regions for a specific category.
@@ -1098,6 +1213,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryRetrieveRegionsResponse: Successful Response
@@ -1114,7 +1230,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/org/categories/{category_id}/regions", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryRetrieveRegionsResponse,
         )
@@ -1129,6 +1249,7 @@ class AsyncCategoriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> CategoryGetCitationCategoriesResponse:
         """
         Get the citation categories for a category: the built-in buckets plus any custom categories.
@@ -1139,13 +1260,14 @@ class AsyncCategoriesResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             CategoryGetCitationCategoriesResponse: Successful Response
 
         Example:
             ```python
-            category = await client.organizations.categories.get_citation_categories(
+            citation_categories = await client.organizations.categories.get_citation_categories(
                 category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
             ```
@@ -1155,7 +1277,11 @@ class AsyncCategoriesResource(AsyncAPIResource):
         return await self._get(
             path_template("/v1/org/categories/{category_id}/citation-categories", **{"category_id": category_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=CategoryGetCitationCategoriesResponse,
         )
