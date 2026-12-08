@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import httpx
+import typing_extensions
 
 from typing import Optional
 
@@ -81,6 +82,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectListResponse:
         """
         List Projects
@@ -94,6 +96,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectListResponse: Successful Response
@@ -114,6 +117,7 @@ class ProjectsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"category_id": category_id, "status": status, "limit": limit, "offset": offset},
                     project_list_params.ProjectListParams,
@@ -122,6 +126,7 @@ class ProjectsResource(SyncAPIResource):
             cast_to=ProjectListResponse,
         )
 
+    @typing_extensions.deprecated("this method is deprecated.")
     def create(
         self,
         *,
@@ -131,6 +136,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectCreateResponse:
         """
         Create Project
@@ -140,6 +146,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectCreateResponse: Successful Response
@@ -154,7 +161,11 @@ class ProjectsResource(SyncAPIResource):
         return self._post(
             "/v1/projects",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ProjectCreateResponse,
         )
@@ -170,6 +181,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectRetrieveResponse:
         """
         Get Project
@@ -181,6 +193,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectRetrieveResponse: Successful Response
@@ -202,6 +215,7 @@ class ProjectsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, project_retrieve_params.ProjectRetrieveParams),
             ),
             cast_to=ProjectRetrieveResponse,
@@ -218,6 +232,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete Project
@@ -229,6 +244,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Successful Response
@@ -251,6 +267,7 @@ class ProjectsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, project_delete_params.ProjectDeleteParams),
             ),
             cast_to=NoneType,
@@ -267,6 +284,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectGetStatusResponse:
         """
         Get Project Status
@@ -278,6 +296,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectGetStatusResponse: Successful Response
@@ -299,6 +318,7 @@ class ProjectsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, project_get_status_params.ProjectGetStatusParams),
             ),
             cast_to=ProjectGetStatusResponse,
@@ -316,6 +336,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectArchiveResponse:
         """
         Archive Project
@@ -328,6 +349,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectArchiveResponse: Successful Response
@@ -353,6 +375,7 @@ class ProjectsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, project_archive_params.ProjectArchiveParams),
             ),
             cast_to=ProjectArchiveResponse,
@@ -369,6 +392,7 @@ class ProjectsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectUnarchiveResponse:
         """
         Unarchive Project
@@ -380,6 +404,7 @@ class ProjectsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectUnarchiveResponse: Successful Response
@@ -401,6 +426,7 @@ class ProjectsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, project_unarchive_params.ProjectUnarchiveParams),
             ),
             cast_to=ProjectUnarchiveResponse,
@@ -437,6 +463,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectListResponse:
         """
         List Projects
@@ -450,6 +477,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectListResponse: Successful Response
@@ -470,6 +498,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id, "status": status, "limit": limit, "offset": offset},
                     project_list_params.ProjectListParams,
@@ -478,6 +507,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             cast_to=ProjectListResponse,
         )
 
+    @typing_extensions.deprecated("this method is deprecated.")
     async def create(
         self,
         *,
@@ -487,6 +517,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectCreateResponse:
         """
         Create Project
@@ -496,6 +527,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectCreateResponse: Successful Response
@@ -510,7 +542,11 @@ class AsyncProjectsResource(AsyncAPIResource):
         return await self._post(
             "/v1/projects",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ProjectCreateResponse,
         )
@@ -526,6 +562,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectRetrieveResponse:
         """
         Get Project
@@ -537,6 +574,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectRetrieveResponse: Successful Response
@@ -558,6 +596,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, project_retrieve_params.ProjectRetrieveParams
                 ),
@@ -576,6 +615,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete Project
@@ -587,6 +627,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Successful Response
@@ -609,6 +650,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, project_delete_params.ProjectDeleteParams
                 ),
@@ -627,6 +669,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectGetStatusResponse:
         """
         Get Project Status
@@ -638,6 +681,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectGetStatusResponse: Successful Response
@@ -659,6 +703,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, project_get_status_params.ProjectGetStatusParams
                 ),
@@ -678,6 +723,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectArchiveResponse:
         """
         Archive Project
@@ -690,6 +736,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectArchiveResponse: Successful Response
@@ -715,6 +762,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, project_archive_params.ProjectArchiveParams
                 ),
@@ -733,6 +781,7 @@ class AsyncProjectsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ProjectUnarchiveResponse:
         """
         Unarchive Project
@@ -744,6 +793,7 @@ class AsyncProjectsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ProjectUnarchiveResponse: Successful Response
@@ -765,6 +815,7 @@ class AsyncProjectsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, project_unarchive_params.ProjectUnarchiveParams
                 ),

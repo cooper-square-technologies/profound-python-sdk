@@ -3,6 +3,8 @@
 # Smoke tests for one part of the client; see tests/smoke_support.py for how to run them.
 from __future__ import annotations
 
+import pytest
+
 from tests.smoke_support import client, smoke_case
 
 
@@ -26,7 +28,8 @@ class TestProjects:
 
     @smoke_case("projects.create:single", operation="create", path="/v1/projects")
     def test_method_create(self) -> None:
-        project = client.projects.create()
+        with pytest.warns(DeprecationWarning):
+            project = client.projects.create()
 
     @smoke_case("projects.retrieve:single", operation="retrieve", path="/v1/projects/{project_id}")
     def test_method_retrieve(self) -> None:

@@ -49,7 +49,11 @@ class Prompt(TypedDict, total=False):
     """New analysis types. Replaces all existing analysis types on the prompt."""
 
     prompt_type: Optional[str]
-    """Deprecated. Use analysis_types instead."""
+    """
+    Deprecated. Use analysis_types instead.
+    
+    Deprecated.
+    """
 
     asset: Optional[IDOrNameParam]
     """Asset reference. Required when analysis_types includes 'sentiment'."""

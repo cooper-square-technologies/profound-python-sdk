@@ -26,7 +26,11 @@ class CategoryPromptsParams(TypedDict, total=False):
     """Filter by analysis type (visibility, sentiment, accuracy)."""
 
     prompt_type: List[Literal["visibility", "sentiment"]]
-    """Deprecated. Use analysis_type instead."""
+    """
+    Deprecated. Use analysis_type instead.
+    
+    Deprecated.
+    """
 
     status: List[Literal["active", "disabled"]]
     """Filter by prompt status. Defaults to `active` only."""

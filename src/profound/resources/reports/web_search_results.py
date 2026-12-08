@@ -73,6 +73,7 @@ class WebSearchResultsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebSearchResultQueryResponse:
         """
         Get web search results for a given category.
@@ -91,6 +92,7 @@ class WebSearchResultsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebSearchResultQueryResponse: Successful Response
@@ -125,7 +127,11 @@ class WebSearchResultsResource(SyncAPIResource):
                 web_search_result_query_params.WebSearchResultQueryParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebSearchResultQueryResponse,
         )
@@ -166,6 +172,7 @@ class WebSearchResultsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[WebSearchResultStreamResponse]:
         """
         Stream Web Search Results
@@ -184,6 +191,7 @@ class WebSearchResultsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[WebSearchResultStreamResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -222,7 +230,11 @@ class WebSearchResultsResource(SyncAPIResource):
                 web_search_result_stream_params.WebSearchResultStreamParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebSearchResultStreamResponse,
             stream=True,
@@ -275,6 +287,7 @@ class AsyncWebSearchResultsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> WebSearchResultQueryResponse:
         """
         Get web search results for a given category.
@@ -293,6 +306,7 @@ class AsyncWebSearchResultsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             WebSearchResultQueryResponse: Successful Response
@@ -327,7 +341,11 @@ class AsyncWebSearchResultsResource(AsyncAPIResource):
                 web_search_result_query_params.WebSearchResultQueryParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebSearchResultQueryResponse,
         )
@@ -368,6 +386,7 @@ class AsyncWebSearchResultsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[WebSearchResultStreamResponse]:
         """
         Stream Web Search Results
@@ -386,6 +405,7 @@ class AsyncWebSearchResultsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[WebSearchResultStreamResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -424,7 +444,11 @@ class AsyncWebSearchResultsResource(AsyncAPIResource):
                 web_search_result_stream_params.WebSearchResultStreamParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=WebSearchResultStreamResponse,
             stream=True,

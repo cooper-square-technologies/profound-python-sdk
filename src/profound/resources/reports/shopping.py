@@ -72,6 +72,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingBrandsResponse:
         """
         Query Shopping Brands V2
@@ -93,6 +94,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingBrandsResponse: Successful Response
@@ -128,7 +130,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_brands_params.ShoppingBrandsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingBrandsResponse,
         )
@@ -154,6 +160,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ShoppingStreamBrandsResponse]:
         """
         Stream Shopping Brands V2
@@ -175,6 +182,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ShoppingStreamBrandsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -214,7 +222,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_stream_brands_params.ShoppingStreamBrandsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamBrandsResponse,
             stream=True,
@@ -258,6 +270,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingProductsResponse:
         """
         Query Shopping Products V2
@@ -280,6 +293,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingProductsResponse: Successful Response
@@ -317,7 +331,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_products_params.ShoppingProductsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingProductsResponse,
         )
@@ -359,6 +377,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ShoppingStreamProductsResponse]:
         """
         Stream Shopping Products V2
@@ -381,6 +400,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ShoppingStreamProductsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -422,7 +442,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_stream_products_params.ShoppingStreamProductsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamProductsResponse,
             stream=True,
@@ -462,6 +486,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingMerchantsResponse:
         """
         Query Shopping Merchants V2
@@ -481,6 +506,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingMerchantsResponse: Successful Response
@@ -513,7 +539,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_merchants_params.ShoppingMerchantsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingMerchantsResponse,
         )
@@ -551,6 +581,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ShoppingStreamMerchantsResponse]:
         """
         Stream Shopping Merchants V2
@@ -570,6 +601,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ShoppingStreamMerchantsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -606,7 +638,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_stream_merchants_params.ShoppingStreamMerchantsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamMerchantsResponse,
             stream=True,
@@ -633,6 +669,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingTriggerRateResponse:
         """
         Query Shopping Trigger Rate V2
@@ -652,6 +689,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingTriggerRateResponse: Successful Response
@@ -684,7 +722,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_trigger_rate_params.ShoppingTriggerRateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingTriggerRateResponse,
         )
@@ -709,6 +751,7 @@ class ShoppingResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ShoppingStreamTriggerRateResponse]:
         """
         Stream Shopping Trigger Rate V2
@@ -728,6 +771,7 @@ class ShoppingResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ShoppingStreamTriggerRateResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -764,7 +808,11 @@ class ShoppingResource(SyncAPIResource):
                 shopping_stream_trigger_rate_params.ShoppingStreamTriggerRateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamTriggerRateResponse,
             stream=True,
@@ -802,6 +850,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingBrandsResponse:
         """
         Query Shopping Brands V2
@@ -823,6 +872,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingBrandsResponse: Successful Response
@@ -858,7 +908,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_brands_params.ShoppingBrandsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingBrandsResponse,
         )
@@ -884,6 +938,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ShoppingStreamBrandsResponse]:
         """
         Stream Shopping Brands V2
@@ -905,6 +960,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ShoppingStreamBrandsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -944,7 +1000,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_stream_brands_params.ShoppingStreamBrandsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamBrandsResponse,
             stream=True,
@@ -988,6 +1048,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingProductsResponse:
         """
         Query Shopping Products V2
@@ -1010,6 +1071,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingProductsResponse: Successful Response
@@ -1047,7 +1109,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_products_params.ShoppingProductsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingProductsResponse,
         )
@@ -1089,6 +1155,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ShoppingStreamProductsResponse]:
         """
         Stream Shopping Products V2
@@ -1111,6 +1178,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ShoppingStreamProductsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1152,7 +1220,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_stream_products_params.ShoppingStreamProductsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamProductsResponse,
             stream=True,
@@ -1192,6 +1264,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingMerchantsResponse:
         """
         Query Shopping Merchants V2
@@ -1211,6 +1284,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingMerchantsResponse: Successful Response
@@ -1243,7 +1317,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_merchants_params.ShoppingMerchantsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingMerchantsResponse,
         )
@@ -1281,6 +1359,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ShoppingStreamMerchantsResponse]:
         """
         Stream Shopping Merchants V2
@@ -1300,6 +1379,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ShoppingStreamMerchantsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1336,7 +1416,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_stream_merchants_params.ShoppingStreamMerchantsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamMerchantsResponse,
             stream=True,
@@ -1363,6 +1447,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ShoppingTriggerRateResponse:
         """
         Query Shopping Trigger Rate V2
@@ -1382,6 +1467,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ShoppingTriggerRateResponse: Successful Response
@@ -1414,7 +1500,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_trigger_rate_params.ShoppingTriggerRateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingTriggerRateResponse,
         )
@@ -1439,6 +1529,7 @@ class AsyncShoppingResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ShoppingStreamTriggerRateResponse]:
         """
         Stream Shopping Trigger Rate V2
@@ -1458,6 +1549,7 @@ class AsyncShoppingResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ShoppingStreamTriggerRateResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1494,7 +1586,11 @@ class AsyncShoppingResource(AsyncAPIResource):
                 shopping_stream_trigger_rate_params.ShoppingStreamTriggerRateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ShoppingStreamTriggerRateResponse,
             stream=True,

@@ -80,6 +80,7 @@ class AgentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentListResponse:
         """
         List agents available to your organization.
@@ -96,6 +97,7 @@ class AgentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentListResponse: Successful Response
@@ -114,6 +116,7 @@ class AgentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"statuses": statuses, "limit": limit, "next_cursor": next_cursor},
                     agent_list_params.AgentListParams,
@@ -133,6 +136,7 @@ class AgentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentRetrieveResponse:
         """
         Retrieve an agent and its schema details.
@@ -147,6 +151,7 @@ class AgentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentRetrieveResponse: Successful Response
@@ -168,6 +173,7 @@ class AgentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"version": version}, agent_retrieve_params.AgentRetrieveParams),
             ),
             cast_to=AgentRetrieveResponse,
@@ -186,6 +192,7 @@ class AgentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentCreateResponse:
         """
         Create a new draft agent owned by the given organization.
@@ -203,6 +210,7 @@ class AgentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentCreateResponse: Successful Response
@@ -227,7 +235,11 @@ class AgentsResource(SyncAPIResource):
                 agent_create_params.AgentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AgentCreateResponse,
         )
@@ -242,6 +254,7 @@ class AgentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentPublishResponse:
         """
         Publish an agent's latest draft as its live published version.
@@ -256,6 +269,7 @@ class AgentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentPublishResponse: Successful Response
@@ -272,7 +286,11 @@ class AgentsResource(SyncAPIResource):
         return self._post(
             path_template("/v1/agents/{agent_id}/publish", **{"agent_id": agent_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AgentPublishResponse,
         )
@@ -288,6 +306,7 @@ class AgentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentUpdateResponse:
         """
         Update an agent's draft graph in place.
@@ -304,6 +323,7 @@ class AgentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentUpdateResponse: Successful Response
@@ -325,7 +345,11 @@ class AgentsResource(SyncAPIResource):
                 agent_update_params.AgentUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AgentUpdateResponse,
         )
@@ -341,6 +365,7 @@ class AgentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentRetrieveGraphResponse:
         """
         Retrieve an agent's full workflow graph (`{nodes, edges}`).
@@ -358,6 +383,7 @@ class AgentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentRetrieveGraphResponse: Successful Response
@@ -379,6 +405,7 @@ class AgentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"version": version}, agent_retrieve_graph_params.AgentRetrieveGraphParams),
             ),
             cast_to=AgentRetrieveGraphResponse,
@@ -414,6 +441,7 @@ class AsyncAgentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentListResponse:
         """
         List agents available to your organization.
@@ -430,6 +458,7 @@ class AsyncAgentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentListResponse: Successful Response
@@ -448,6 +477,7 @@ class AsyncAgentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"statuses": statuses, "limit": limit, "next_cursor": next_cursor},
                     agent_list_params.AgentListParams,
@@ -467,6 +497,7 @@ class AsyncAgentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentRetrieveResponse:
         """
         Retrieve an agent and its schema details.
@@ -481,6 +512,7 @@ class AsyncAgentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentRetrieveResponse: Successful Response
@@ -502,6 +534,7 @@ class AsyncAgentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform({"version": version}, agent_retrieve_params.AgentRetrieveParams),
             ),
             cast_to=AgentRetrieveResponse,
@@ -520,6 +553,7 @@ class AsyncAgentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentCreateResponse:
         """
         Create a new draft agent owned by the given organization.
@@ -537,6 +571,7 @@ class AsyncAgentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentCreateResponse: Successful Response
@@ -561,7 +596,11 @@ class AsyncAgentsResource(AsyncAPIResource):
                 agent_create_params.AgentCreateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AgentCreateResponse,
         )
@@ -576,6 +615,7 @@ class AsyncAgentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentPublishResponse:
         """
         Publish an agent's latest draft as its live published version.
@@ -590,6 +630,7 @@ class AsyncAgentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentPublishResponse: Successful Response
@@ -606,7 +647,11 @@ class AsyncAgentsResource(AsyncAPIResource):
         return await self._post(
             path_template("/v1/agents/{agent_id}/publish", **{"agent_id": agent_id}),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AgentPublishResponse,
         )
@@ -622,6 +667,7 @@ class AsyncAgentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentUpdateResponse:
         """
         Update an agent's draft graph in place.
@@ -638,6 +684,7 @@ class AsyncAgentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentUpdateResponse: Successful Response
@@ -659,7 +706,11 @@ class AsyncAgentsResource(AsyncAPIResource):
                 agent_update_params.AgentUpdateParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=AgentUpdateResponse,
         )
@@ -675,6 +726,7 @@ class AsyncAgentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AgentRetrieveGraphResponse:
         """
         Retrieve an agent's full workflow graph (`{nodes, edges}`).
@@ -692,6 +744,7 @@ class AsyncAgentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AgentRetrieveGraphResponse: Successful Response
@@ -713,6 +766,7 @@ class AsyncAgentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"version": version}, agent_retrieve_graph_params.AgentRetrieveGraphParams
                 ),

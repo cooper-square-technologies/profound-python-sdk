@@ -45,6 +45,7 @@ class IntegrationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> IntegrationListResponse:
         """
         List the organization's connected integrations.
@@ -61,6 +62,7 @@ class IntegrationsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             IntegrationListResponse: Successful Response
@@ -77,6 +79,7 @@ class IntegrationsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_id": organization_id, "provider": provider, "status_filter": status_filter},
                     integration_list_params.IntegrationListParams,
@@ -107,6 +110,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> IntegrationListResponse:
         """
         List the organization's connected integrations.
@@ -123,6 +127,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             IntegrationListResponse: Successful Response
@@ -139,6 +144,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_id": organization_id, "provider": provider, "status_filter": status_filter},
                     integration_list_params.IntegrationListParams,

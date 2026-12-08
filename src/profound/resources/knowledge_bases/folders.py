@@ -45,6 +45,7 @@ class FoldersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> FolderCreateResponse:
         """
         Create an empty folder at the requested knowledge base path.
@@ -57,6 +58,7 @@ class FoldersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             FolderCreateResponse: Successful Response
@@ -84,6 +86,7 @@ class FoldersResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"organization_id": organization_id}, folder_create_params.FolderCreateParams),
             ),
             cast_to=FolderCreateResponse,
@@ -102,6 +105,7 @@ class FoldersResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> FolderDeleteResponse:
         """
         Delete a folder. With recursive=false, non-empty folders return 409 and no contents are deleted.
@@ -115,6 +119,7 @@ class FoldersResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             FolderDeleteResponse: Successful Response
@@ -146,6 +151,7 @@ class FoldersResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"organization_id": organization_id}, folder_delete_params.FolderDeleteParams),
             ),
             cast_to=FolderDeleteResponse,
@@ -173,6 +179,7 @@ class AsyncFoldersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> FolderCreateResponse:
         """
         Create an empty folder at the requested knowledge base path.
@@ -185,6 +192,7 @@ class AsyncFoldersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             FolderCreateResponse: Successful Response
@@ -212,6 +220,7 @@ class AsyncFoldersResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_id": organization_id}, folder_create_params.FolderCreateParams
                 ),
@@ -232,6 +241,7 @@ class AsyncFoldersResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> FolderDeleteResponse:
         """
         Delete a folder. With recursive=false, non-empty folders return 409 and no contents are deleted.
@@ -245,6 +255,7 @@ class AsyncFoldersResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             FolderDeleteResponse: Successful Response
@@ -276,6 +287,7 @@ class AsyncFoldersResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_id": organization_id}, folder_delete_params.FolderDeleteParams
                 ),
