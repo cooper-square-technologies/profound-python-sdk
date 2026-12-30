@@ -48,6 +48,7 @@ class DocumentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocumentCreateResponse:
         """
         Add a document to a knowledge base using JSON text or multipart file upload.
@@ -62,6 +63,7 @@ class DocumentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocumentCreateResponse: Successful Response
@@ -94,6 +96,7 @@ class DocumentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_id": organization_id}, document_create_params.DocumentCreateParams
                 ),
@@ -115,6 +118,7 @@ class DocumentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocumentUpdateResponse:
         """
         Overwrite a knowledge base document using JSON text or multipart file upload.
@@ -129,6 +133,7 @@ class DocumentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocumentUpdateResponse: Successful Response
@@ -161,6 +166,7 @@ class DocumentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_id": organization_id}, document_update_params.DocumentUpdateParams
                 ),
@@ -180,6 +186,7 @@ class DocumentsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocumentDeleteResponse:
         """
         Delete an existing document from a knowledge base.
@@ -192,6 +199,7 @@ class DocumentsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocumentDeleteResponse: Successful Response
@@ -219,6 +227,7 @@ class DocumentsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"organization_id": organization_id}, document_delete_params.DocumentDeleteParams
                 ),
@@ -250,6 +259,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocumentCreateResponse:
         """
         Add a document to a knowledge base using JSON text or multipart file upload.
@@ -264,6 +274,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocumentCreateResponse: Successful Response
@@ -296,6 +307,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_id": organization_id}, document_create_params.DocumentCreateParams
                 ),
@@ -317,6 +329,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocumentUpdateResponse:
         """
         Overwrite a knowledge base document using JSON text or multipart file upload.
@@ -331,6 +344,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocumentUpdateResponse: Successful Response
@@ -363,6 +377,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_id": organization_id}, document_update_params.DocumentUpdateParams
                 ),
@@ -382,6 +397,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> DocumentDeleteResponse:
         """
         Delete an existing document from a knowledge base.
@@ -394,6 +410,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             DocumentDeleteResponse: Successful Response
@@ -421,6 +438,7 @@ class AsyncDocumentsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"organization_id": organization_id}, document_delete_params.DocumentDeleteParams
                 ),

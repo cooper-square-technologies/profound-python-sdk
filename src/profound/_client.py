@@ -19,13 +19,16 @@ from ._types import (
     Transport,
     ProxiesTypes,
     RequestOptions,
+    AuthTokenProvider,
     not_given,
 )
 from ._utils import is_given, is_mapping_t, get_async_library
 from ._compat import cached_property
 from ._exceptions import APIStatusError
+from ._models import SecurityOptions
 from ._base_client import (
-    DEFAULT_MAX_RETRIES,
+    AuthLocations,
+    SchemeCredentials,
     SyncAPIClient,
     AsyncAPIClient,
 )
@@ -82,24 +85,29 @@ __all__ = [
 
 class Profound(SyncAPIClient):
     # client options
-    access_token: str | None
-    api_key: str | None
+    _access_token_credential: str | AuthTokenProvider | None
+    _api_key_credential: str | AuthTokenProvider | None
 
     _environment: Literal["production", "development"] | NotGiven
 
     def __init__(
         self,
         *,
-        access_token: str | None = None,
-        api_key: str | None = None,
+        access_token: str | AuthTokenProvider | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         environment: Literal["production", "development"] | NotGiven = not_given,
         base_url: str | httpx.URL | None | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
-        default_headers: Mapping[str, str] | None = None,
+        max_retries: int | NotGiven = not_given,
+        default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
-        # We provide a `DefaultHttpxClient` class that you can pass to retain the default values we use for `limits`, `timeout` & `follow_redirects`.
+        # We provide a `DefaultHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
+        # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#client) for more details.
         http_client: httpx.Client | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -120,10 +128,10 @@ class Profound(SyncAPIClient):
         """
         if access_token is None:
             access_token = os.environ.get("PROFOUND_ACCESS_TOKEN")
-        self.access_token = access_token
+        self._access_token_credential = access_token
         if api_key is None:
             api_key = os.environ.get("PROFOUND_API_KEY")
-        self.api_key = api_key
+        self._api_key_credential = api_key
         self._environment = environment
         base_url_env = os.environ.get("PROFOUND_BASE_URL")
         if is_given(base_url) and base_url is not None:
@@ -155,7 +163,9 @@ class Profound(SyncAPIClient):
                 colon = line.find(":")
                 if colon >= 0:
                     parsed[line[:colon].strip()] = line[colon + 1 :].strip()
-            default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
+            given = default_headers if is_mapping_t(default_headers) else {}
+            given_names = {name.lower() for name in given}
+            default_headers = {**{k: v for k, v in parsed.items() if k.lower() not in given_names}, **given}
         super().__init__(
             version=__version__,
             base_url=base_url,
@@ -249,6 +259,32 @@ class Profound(SyncAPIClient):
         return Querystring(array_format="repeat")
 
     @property
+    def access_token(self) -> str | None:
+        """The `access_token` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("access_token", self._access_token_credential)
+
+    @access_token.setter
+    def access_token(self, value: str | AuthTokenProvider | None) -> None:
+        self._access_token_credential = value
+
+    @access_token.deleter
+    def access_token(self) -> None:
+        del self._access_token_credential
+
+    @property
+    def api_key(self) -> str | None:
+        """The `api_key` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("api_key", self._api_key_credential)
+
+    @api_key.setter
+    def api_key(self, value: str | AuthTokenProvider | None) -> None:
+        self._api_key_credential = value
+
+    @api_key.deleter
+    def api_key(self) -> None:
+        del self._api_key_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -257,25 +293,43 @@ class Profound(SyncAPIClient):
         }
 
     @override
-    def _auth_query(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_query(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).query
         return {}
 
     @override
-    def _auth_cookies(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_cookies(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).cookies
         return {}
 
     @property
+    @override
+    def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
+        return {
+            "BearerAuth": SchemeCredentials(headers=self._access_token_header_auth),
+            "APIKeyHeader": SchemeCredentials(headers=self._api_key_header_auth),
+        }
+
+    @property
+    @override
+    def _auth_locations(self) -> AuthLocations:
+        return AuthLocations(
+            headers=frozenset({"authorization", "x-api-key"}),
+            scheme_headers={"BearerAuth": frozenset({"authorization"}), "APIKeyHeader": frozenset({"x-api-key"})},
+        )
+
+    @property
     def _access_token_header_auth(self) -> dict[str, str]:
-        value = self.access_token
+        value = self._resolve_credential("access_token", self._access_token_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
 
     @property
     def _api_key_header_auth(self) -> dict[str, str]:
-        value = self.api_key
+        value = self._resolve_credential("api_key", self._api_key_credential)
         if value is None:
             return {}
         return {"X-API-Key": value}
@@ -297,13 +351,9 @@ class Profound(SyncAPIClient):
         params: Mapping[str, object],
         cookies: Mapping[str, str],
     ) -> None:
-        if headers.get("Authorization"):
+        if self._header_given("Authorization", headers, custom_headers):
             return
-        if isinstance(custom_headers.get("Authorization"), Omit):
-            return
-        if headers.get("X-API-Key"):
-            return
-        if isinstance(custom_headers.get("X-API-Key"), Omit):
+        if self._header_given("X-API-Key", headers, custom_headers):
             return
         raise TypeError(
             '"Could not resolve authentication method. Expected either access_token or api_key to be set. Or for one of the `Authorization` or `X-API-Key` headers to be explicitly omitted"'
@@ -312,15 +362,15 @@ class Profound(SyncAPIClient):
     def copy(
         self,
         *,
-        access_token: str | None = None,
-        api_key: str | None = None,
+        access_token: str | AuthTokenProvider | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         environment: Literal["production", "development"] | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.Client | None = None,
         max_retries: int | NotGiven = not_given,
-        default_headers: Mapping[str, str] | None = None,
-        set_default_headers: Mapping[str, str] | None = None,
+        default_headers: Mapping[str, str | Omit] | None = None,
+        set_default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         set_default_query: Mapping[str, object] | None = None,
         _extra_kwargs: Mapping[str, Any] = {},
@@ -332,7 +382,8 @@ class Profound(SyncAPIClient):
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
         headers = self._custom_headers
         if default_headers is not None:
-            headers = {**headers, **default_headers}
+            replaced = {name.lower() for name in default_headers}
+            headers = {**{k: v for k, v in headers.items() if k.lower() not in replaced}, **default_headers}
         elif set_default_headers is not None:
             headers = set_default_headers
         params = self._custom_query
@@ -346,13 +397,15 @@ class Profound(SyncAPIClient):
         if environment is not None and base_url is None:
             copied_base_url = None
         return self.__class__(
-            access_token=access_token or self.access_token,
-            api_key=api_key or self.api_key,
+            access_token=access_token or self._access_token_credential,
+            api_key=api_key or self._api_key_credential,
             environment=environment if environment is not None else self._environment,
             base_url=copied_base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,
@@ -384,24 +437,29 @@ class Profound(SyncAPIClient):
 
 class AsyncProfound(AsyncAPIClient):
     # client options
-    access_token: str | None
-    api_key: str | None
+    _access_token_credential: str | AuthTokenProvider | None
+    _api_key_credential: str | AuthTokenProvider | None
 
     _environment: Literal["production", "development"] | NotGiven
 
     def __init__(
         self,
         *,
-        access_token: str | None = None,
-        api_key: str | None = None,
+        access_token: str | AuthTokenProvider | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         environment: Literal["production", "development"] | NotGiven = not_given,
         base_url: str | httpx.URL | None | NotGiven = not_given,
         timeout: float | Timeout | None | NotGiven = not_given,
-        max_retries: int = DEFAULT_MAX_RETRIES,
-        default_headers: Mapping[str, str] | None = None,
+        max_retries: int | NotGiven = not_given,
+        default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         # Configure a custom httpx client.
-        # We provide a `DefaultAsyncHttpxClient` class that you can pass to retain the default values we use for `limits`, `timeout` & `follow_redirects`.
+        # We provide a `DefaultAsyncHttpxClient` class that you can pass to retain the default values we use for `limits` & `timeout`.
+        # The SDK follows redirects itself, whatever the client's `follow_redirects` says.
+        # `send` is called with `stream=True` and returns a response whose body is not read yet: a `send` override
+        # that reads `.text` or `.json()` fails every request with an `APIConnectionError` caused by
+        # `httpx.ResponseNotRead`. To log or inspect traffic, pass
+        # `event_hooks={"response": [...]}` and read only the status and headers there.
         # See the [httpx documentation](https://www.python-httpx.org/api/#asyncclient) for more details.
         http_client: httpx.AsyncClient | None = None,
         # Enable or disable schema validation for data returned by the API.
@@ -422,10 +480,10 @@ class AsyncProfound(AsyncAPIClient):
         """
         if access_token is None:
             access_token = os.environ.get("PROFOUND_ACCESS_TOKEN")
-        self.access_token = access_token
+        self._access_token_credential = access_token
         if api_key is None:
             api_key = os.environ.get("PROFOUND_API_KEY")
-        self.api_key = api_key
+        self._api_key_credential = api_key
         self._environment = environment
         base_url_env = os.environ.get("PROFOUND_BASE_URL")
         if is_given(base_url) and base_url is not None:
@@ -457,7 +515,9 @@ class AsyncProfound(AsyncAPIClient):
                 colon = line.find(":")
                 if colon >= 0:
                     parsed[line[:colon].strip()] = line[colon + 1 :].strip()
-            default_headers = {**parsed, **(default_headers if is_mapping_t(default_headers) else {})}
+            given = default_headers if is_mapping_t(default_headers) else {}
+            given_names = {name.lower() for name in given}
+            default_headers = {**{k: v for k, v in parsed.items() if k.lower() not in given_names}, **given}
         super().__init__(
             version=__version__,
             base_url=base_url,
@@ -551,6 +611,32 @@ class AsyncProfound(AsyncAPIClient):
         return Querystring(array_format="repeat")
 
     @property
+    def access_token(self) -> str | None:
+        """The `access_token` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("access_token", self._access_token_credential)
+
+    @access_token.setter
+    def access_token(self, value: str | AuthTokenProvider | None) -> None:
+        self._access_token_credential = value
+
+    @access_token.deleter
+    def access_token(self) -> None:
+        del self._access_token_credential
+
+    @property
+    def api_key(self) -> str | None:
+        """The `api_key` credential: the string given, or what its token provider returns now."""
+        return self._resolve_credential("api_key", self._api_key_credential)
+
+    @api_key.setter
+    def api_key(self, value: str | AuthTokenProvider | None) -> None:
+        self._api_key_credential = value
+
+    @api_key.deleter
+    def api_key(self) -> None:
+        del self._api_key_credential
+
+    @property
     @override
     def auth_headers(self) -> dict[str, str]:
         return {
@@ -559,25 +645,43 @@ class AsyncProfound(AsyncAPIClient):
         }
 
     @override
-    def _auth_query(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_query(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).query
         return {}
 
     @override
-    def _auth_cookies(self, security: dict[str, bool]) -> dict[str, str]:
-        _ = security
+    def _auth_cookies(self, security: SecurityOptions | None) -> dict[str, str]:
+        if security is not None:
+            return self._select_auth(security).cookies
         return {}
 
     @property
+    @override
+    def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
+        return {
+            "BearerAuth": SchemeCredentials(headers=self._access_token_header_auth),
+            "APIKeyHeader": SchemeCredentials(headers=self._api_key_header_auth),
+        }
+
+    @property
+    @override
+    def _auth_locations(self) -> AuthLocations:
+        return AuthLocations(
+            headers=frozenset({"authorization", "x-api-key"}),
+            scheme_headers={"BearerAuth": frozenset({"authorization"}), "APIKeyHeader": frozenset({"x-api-key"})},
+        )
+
+    @property
     def _access_token_header_auth(self) -> dict[str, str]:
-        value = self.access_token
+        value = self._resolve_credential("access_token", self._access_token_credential)
         if value is None:
             return {}
         return {"Authorization": f"Bearer {value}"}
 
     @property
     def _api_key_header_auth(self) -> dict[str, str]:
-        value = self.api_key
+        value = self._resolve_credential("api_key", self._api_key_credential)
         if value is None:
             return {}
         return {"X-API-Key": value}
@@ -599,13 +703,9 @@ class AsyncProfound(AsyncAPIClient):
         params: Mapping[str, object],
         cookies: Mapping[str, str],
     ) -> None:
-        if headers.get("Authorization"):
+        if self._header_given("Authorization", headers, custom_headers):
             return
-        if isinstance(custom_headers.get("Authorization"), Omit):
-            return
-        if headers.get("X-API-Key"):
-            return
-        if isinstance(custom_headers.get("X-API-Key"), Omit):
+        if self._header_given("X-API-Key", headers, custom_headers):
             return
         raise TypeError(
             '"Could not resolve authentication method. Expected either access_token or api_key to be set. Or for one of the `Authorization` or `X-API-Key` headers to be explicitly omitted"'
@@ -614,15 +714,15 @@ class AsyncProfound(AsyncAPIClient):
     def copy(
         self,
         *,
-        access_token: str | None = None,
-        api_key: str | None = None,
+        access_token: str | AuthTokenProvider | None = None,
+        api_key: str | AuthTokenProvider | None = None,
         environment: Literal["production", "development"] | None = None,
         base_url: str | httpx.URL | None = None,
         timeout: float | Timeout | None | NotGiven = not_given,
         http_client: httpx.AsyncClient | None = None,
         max_retries: int | NotGiven = not_given,
-        default_headers: Mapping[str, str] | None = None,
-        set_default_headers: Mapping[str, str] | None = None,
+        default_headers: Mapping[str, str | Omit] | None = None,
+        set_default_headers: Mapping[str, str | Omit] | None = None,
         default_query: Mapping[str, object] | None = None,
         set_default_query: Mapping[str, object] | None = None,
         _extra_kwargs: Mapping[str, Any] = {},
@@ -634,7 +734,8 @@ class AsyncProfound(AsyncAPIClient):
             raise ValueError("The `default_query` and `set_default_query` arguments are mutually exclusive")
         headers = self._custom_headers
         if default_headers is not None:
-            headers = {**headers, **default_headers}
+            replaced = {name.lower() for name in default_headers}
+            headers = {**{k: v for k, v in headers.items() if k.lower() not in replaced}, **default_headers}
         elif set_default_headers is not None:
             headers = set_default_headers
         params = self._custom_query
@@ -648,13 +749,15 @@ class AsyncProfound(AsyncAPIClient):
         if environment is not None and base_url is None:
             copied_base_url = None
         return self.__class__(
-            access_token=access_token or self.access_token,
-            api_key=api_key or self.api_key,
+            access_token=access_token or self._access_token_credential,
+            api_key=api_key or self._api_key_credential,
             environment=environment if environment is not None else self._environment,
             base_url=copied_base_url,
             timeout=self.timeout if isinstance(timeout, NotGiven) else timeout,
             http_client=http_client,
-            max_retries=max_retries if is_given(max_retries) else self.max_retries,
+            max_retries=max_retries
+            if is_given(max_retries)
+            else (self.max_retries if self._max_retries_given else not_given),
             default_headers=headers,
             default_query=params,
             _strict_response_validation=self._strict_response_validation,

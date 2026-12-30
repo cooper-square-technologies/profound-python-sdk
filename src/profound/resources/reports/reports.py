@@ -167,13 +167,14 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportCitationsResponse:
         """
         Get citations for a given category.
 
         The ``mentioned`` filter supports ``is true`` and ``is false``. It uses the
-        latest page analysis available at or before ``end_date``; pages without an
-        analysis by then are excluded from both values. ``citation_share`` keeps all
+        latest completed analysis or, if none exists, the latest legacy check,
+        regardless of ``end_date``. Unchecked URLs match neither value. ``citation_share`` keeps all
         otherwise eligible citations in its denominator when this filter is used.
 
         Args:
@@ -190,6 +191,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportCitationsResponse: Successful Response
@@ -224,7 +226,11 @@ class ReportsResource(SyncAPIResource):
                 report_citations_params.ReportCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportCitationsResponse,
         )
@@ -264,9 +270,14 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Query visibility report.
+
+        In categories that score share of voice at one brand-hierarchy level, sub-brands below that level have a
+        share_of_voice of 0. `/v2/reports/visibility` leaves them out and refuses a request that
+        selects them.
 
         Args:
             date_interval: Date interval for the report. (only used with date dimension)
@@ -282,6 +293,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -316,7 +328,11 @@ class ReportsResource(SyncAPIResource):
                 report_visibility_params.ReportVisibilityParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -356,6 +372,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get citations for a given category.
@@ -374,6 +391,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -408,7 +426,11 @@ class ReportsResource(SyncAPIResource):
                 report_sentiment_params.ReportSentimentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -439,6 +461,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportSentimentV2Response:
         """
         Query Sentiment V2
@@ -460,6 +483,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportSentimentV2Response: Successful Response
@@ -496,7 +520,11 @@ class ReportsResource(SyncAPIResource):
                 report_sentiment_v2_params.ReportSentimentV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportSentimentV2Response,
         )
@@ -521,6 +549,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get referral traffic report from the daily aggregated materialized view.
@@ -544,6 +573,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -579,7 +609,11 @@ class ReportsResource(SyncAPIResource):
                 report_get_referrals_report_params.ReportGetReferralsReportParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -604,6 +638,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get bot traffic report from the daily aggregated materialized view.
@@ -634,6 +669,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -669,7 +705,11 @@ class ReportsResource(SyncAPIResource):
                 report_get_bots_report_params.ReportGetBotsReportParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -692,6 +732,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Query Fanouts
@@ -699,7 +740,7 @@ class ReportsResource(SyncAPIResource):
         Args:
             date_interval: Date interval for the report. (only used with date dimension)
             dimensions: Dimensions to group the report by.
-            metrics: Metrics to return for each row.
+            metrics: fanouts_per_execution: average searches the model issued per answer. total_fanouts: searches issued. share: a query's occurrences over its prompt's total fanouts (requires the query dimension). query_variations: distinct search strings per row (not available with the query dimension).
             order_by: Custom ordering. Keys must be a requested metric or the ``date`` dimension. Values are ``asc`` or ``desc``. Defaults to first metric descending.
             pagination: Pagination settings for the report results.
             category_id: Body parameter.
@@ -710,6 +751,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -744,7 +786,11 @@ class ReportsResource(SyncAPIResource):
                 report_query_fanouts_params.ReportQueryFanoutsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -785,6 +831,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamCitationsResponse]:
         """
         Stream citations with the same filter semantics as the non-streaming route.
@@ -803,6 +850,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamCitationsResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -841,7 +889,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_citations_params.ReportStreamCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamCitationsResponse,
             stream=True,
@@ -883,6 +935,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamVisibilityResponse]:
         """
         Stream Visibility
@@ -901,6 +954,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamVisibilityResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -939,7 +993,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_visibility_params.ReportStreamVisibilityParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamVisibilityResponse,
             stream=True,
@@ -981,6 +1039,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamSentimentResponse]:
         """
         Stream Sentiment
@@ -999,6 +1058,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamSentimentResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -1037,7 +1097,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_sentiment_params.ReportStreamSentimentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamSentimentResponse,
             stream=True,
@@ -1065,6 +1129,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamCitationsV2Response]:
         """
         Stream Citations V2
@@ -1086,6 +1151,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamCitationsV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1126,7 +1192,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_citations_v2_params.ReportStreamCitationsV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamCitationsV2Response,
             stream=True,
@@ -1139,7 +1209,7 @@ class ReportsResource(SyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -1155,6 +1225,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamVisibilityV2Response]:
         """
         Stream Visibility V2
@@ -1163,11 +1234,11 @@ class ReportsResource(SyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -1177,6 +1248,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamVisibilityV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1217,7 +1289,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_visibility_v2_params.ReportStreamVisibilityV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamVisibilityV2Response,
             stream=True,
@@ -1255,6 +1331,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamSentimentV2Response]:
         """
         Stream Sentiment V2
@@ -1280,6 +1357,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamSentimentV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1325,7 +1403,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_sentiment_v2_params.ReportStreamSentimentV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamSentimentV2Response,
             stream=True,
@@ -1353,6 +1435,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ReportStreamQueryFanoutsResponse]:
         """
         Stream Query Fanouts V2
@@ -1373,6 +1456,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ReportStreamQueryFanoutsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -1410,7 +1494,11 @@ class ReportsResource(SyncAPIResource):
                 report_stream_query_fanouts_params.ReportStreamQueryFanoutsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamQueryFanoutsResponse,
             stream=True,
@@ -1439,6 +1527,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get referral traffic report from the hourly aggregated materialized view (UTC-based).
@@ -1464,6 +1553,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -1502,7 +1592,11 @@ class ReportsResource(SyncAPIResource):
                 report_get_referrals_report_v2_params.ReportGetReferralsReportV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -1531,6 +1625,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get bot traffic report from the hourly aggregated materialized view (UTC-based).
@@ -1568,6 +1663,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -1608,7 +1704,11 @@ class ReportsResource(SyncAPIResource):
                 report_get_bots_report_v2_params.ReportGetBotsReportV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -1619,7 +1719,7 @@ class ReportsResource(SyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -1635,6 +1735,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQueryVisibilityResponse:
         """
         Query Visibility V2
@@ -1643,11 +1744,11 @@ class ReportsResource(SyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -1657,6 +1758,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQueryVisibilityResponse: Successful Response
@@ -1693,7 +1795,11 @@ class ReportsResource(SyncAPIResource):
                 report_query_visibility_params.ReportQueryVisibilityParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQueryVisibilityResponse,
         )
@@ -1719,6 +1825,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQueryCitationsResponse:
         """
         Query Citations V2
@@ -1740,6 +1847,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQueryCitationsResponse: Successful Response
@@ -1776,7 +1884,11 @@ class ReportsResource(SyncAPIResource):
                 report_query_citations_params.ReportQueryCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQueryCitationsResponse,
         )
@@ -1812,6 +1924,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQuerySentimentResponse:
         """
         Query Sentiment V2
@@ -1837,6 +1950,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQuerySentimentResponse: Successful Response
@@ -1878,7 +1992,11 @@ class ReportsResource(SyncAPIResource):
                 report_query_sentiment_params.ReportQuerySentimentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQuerySentimentResponse,
         )
@@ -1904,6 +2022,7 @@ class ReportsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQueryQueryFanoutsResponse:
         """
         Query Fanouts V2
@@ -1924,6 +2043,7 @@ class ReportsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQueryQueryFanoutsResponse: Successful Response
@@ -1957,7 +2077,11 @@ class ReportsResource(SyncAPIResource):
                 report_query_query_fanouts_params.ReportQueryQueryFanoutsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQueryQueryFanoutsResponse,
         )
@@ -2028,13 +2152,14 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportCitationsResponse:
         """
         Get citations for a given category.
 
         The ``mentioned`` filter supports ``is true`` and ``is false``. It uses the
-        latest page analysis available at or before ``end_date``; pages without an
-        analysis by then are excluded from both values. ``citation_share`` keeps all
+        latest completed analysis or, if none exists, the latest legacy check,
+        regardless of ``end_date``. Unchecked URLs match neither value. ``citation_share`` keeps all
         otherwise eligible citations in its denominator when this filter is used.
 
         Args:
@@ -2051,6 +2176,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportCitationsResponse: Successful Response
@@ -2085,7 +2211,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_citations_params.ReportCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportCitationsResponse,
         )
@@ -2125,9 +2255,14 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Query visibility report.
+
+        In categories that score share of voice at one brand-hierarchy level, sub-brands below that level have a
+        share_of_voice of 0. `/v2/reports/visibility` leaves them out and refuses a request that
+        selects them.
 
         Args:
             date_interval: Date interval for the report. (only used with date dimension)
@@ -2143,6 +2278,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -2177,7 +2313,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_visibility_params.ReportVisibilityParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -2217,6 +2357,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get citations for a given category.
@@ -2235,6 +2376,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -2269,7 +2411,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_sentiment_params.ReportSentimentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -2300,6 +2446,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportSentimentV2Response:
         """
         Query Sentiment V2
@@ -2321,6 +2468,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportSentimentV2Response: Successful Response
@@ -2357,7 +2505,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_sentiment_v2_params.ReportSentimentV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportSentimentV2Response,
         )
@@ -2382,6 +2534,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get referral traffic report from the daily aggregated materialized view.
@@ -2405,6 +2558,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -2440,7 +2594,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_get_referrals_report_params.ReportGetReferralsReportParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -2465,6 +2623,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get bot traffic report from the daily aggregated materialized view.
@@ -2495,6 +2654,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -2530,7 +2690,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_get_bots_report_params.ReportGetBotsReportParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -2553,6 +2717,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Query Fanouts
@@ -2560,7 +2725,7 @@ class AsyncReportsResource(AsyncAPIResource):
         Args:
             date_interval: Date interval for the report. (only used with date dimension)
             dimensions: Dimensions to group the report by.
-            metrics: Metrics to return for each row.
+            metrics: fanouts_per_execution: average searches the model issued per answer. total_fanouts: searches issued. share: a query's occurrences over its prompt's total fanouts (requires the query dimension). query_variations: distinct search strings per row (not available with the query dimension).
             order_by: Custom ordering. Keys must be a requested metric or the ``date`` dimension. Values are ``asc`` or ``desc``. Defaults to first metric descending.
             pagination: Pagination settings for the report results.
             category_id: Body parameter.
@@ -2571,6 +2736,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -2605,7 +2771,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_query_fanouts_params.ReportQueryFanoutsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -2646,6 +2816,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamCitationsResponse]:
         """
         Stream citations with the same filter semantics as the non-streaming route.
@@ -2664,6 +2835,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamCitationsResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -2702,7 +2874,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_citations_params.ReportStreamCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamCitationsResponse,
             stream=True,
@@ -2744,6 +2920,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamVisibilityResponse]:
         """
         Stream Visibility
@@ -2762,6 +2939,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamVisibilityResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -2800,7 +2978,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_visibility_params.ReportStreamVisibilityParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamVisibilityResponse,
             stream=True,
@@ -2842,6 +3024,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamSentimentResponse]:
         """
         Stream Sentiment
@@ -2860,6 +3043,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamSentimentResponse]: Server-sent events stream. Emits a `summary` event first, then one `row` event per streamed row.
@@ -2898,7 +3082,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_sentiment_params.ReportStreamSentimentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamSentimentResponse,
             stream=True,
@@ -2926,6 +3114,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamCitationsV2Response]:
         """
         Stream Citations V2
@@ -2947,6 +3136,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamCitationsV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -2987,7 +3177,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_citations_v2_params.ReportStreamCitationsV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamCitationsV2Response,
             stream=True,
@@ -3000,7 +3194,7 @@ class AsyncReportsResource(AsyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -3016,6 +3210,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamVisibilityV2Response]:
         """
         Stream Visibility V2
@@ -3024,11 +3219,11 @@ class AsyncReportsResource(AsyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -3038,6 +3233,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamVisibilityV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -3078,7 +3274,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_visibility_v2_params.ReportStreamVisibilityV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamVisibilityV2Response,
             stream=True,
@@ -3116,6 +3316,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamSentimentV2Response]:
         """
         Stream Sentiment V2
@@ -3141,6 +3342,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamSentimentV2Response]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -3186,7 +3388,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_sentiment_v2_params.ReportStreamSentimentV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamSentimentV2Response,
             stream=True,
@@ -3214,6 +3420,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ReportStreamQueryFanoutsResponse]:
         """
         Stream Query Fanouts V2
@@ -3234,6 +3441,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ReportStreamQueryFanoutsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -3271,7 +3479,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_stream_query_fanouts_params.ReportStreamQueryFanoutsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportStreamQueryFanoutsResponse,
             stream=True,
@@ -3300,6 +3512,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get referral traffic report from the hourly aggregated materialized view (UTC-based).
@@ -3325,6 +3538,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -3363,7 +3577,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_get_referrals_report_v2_params.ReportGetReferralsReportV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -3392,6 +3610,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportResponse:
         """
         Get bot traffic report from the hourly aggregated materialized view (UTC-based).
@@ -3429,6 +3648,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportResponse: Successful Response
@@ -3469,7 +3689,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_get_bots_report_v2_params.ReportGetBotsReportV2Params,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportResponse,
         )
@@ -3480,7 +3704,7 @@ class AsyncReportsResource(AsyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -3496,6 +3720,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQueryVisibilityResponse:
         """
         Query Visibility V2
@@ -3504,11 +3729,11 @@ class AsyncReportsResource(AsyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -3518,6 +3743,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQueryVisibilityResponse: Successful Response
@@ -3554,7 +3780,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_query_visibility_params.ReportQueryVisibilityParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQueryVisibilityResponse,
         )
@@ -3580,6 +3810,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQueryCitationsResponse:
         """
         Query Citations V2
@@ -3601,6 +3832,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQueryCitationsResponse: Successful Response
@@ -3637,7 +3869,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_query_citations_params.ReportQueryCitationsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQueryCitationsResponse,
         )
@@ -3673,6 +3909,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQuerySentimentResponse:
         """
         Query Sentiment V2
@@ -3698,6 +3935,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQuerySentimentResponse: Successful Response
@@ -3739,7 +3977,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_query_sentiment_params.ReportQuerySentimentParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQuerySentimentResponse,
         )
@@ -3765,6 +4007,7 @@ class AsyncReportsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ReportQueryQueryFanoutsResponse:
         """
         Query Fanouts V2
@@ -3785,6 +4028,7 @@ class AsyncReportsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ReportQueryQueryFanoutsResponse: Successful Response
@@ -3818,7 +4062,11 @@ class AsyncReportsResource(AsyncAPIResource):
                 report_query_query_fanouts_params.ReportQueryQueryFanoutsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ReportQueryQueryFanoutsResponse,
         )

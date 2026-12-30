@@ -65,6 +65,7 @@ class FactcheckResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> FactcheckQueryScoresResponse:
         """
         Query Scores
@@ -82,6 +83,7 @@ class FactcheckResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             FactcheckQueryScoresResponse: Successful Response
@@ -111,7 +113,11 @@ class FactcheckResource(SyncAPIResource):
                 factcheck_query_scores_params.FactcheckQueryScoresParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=FactcheckQueryScoresResponse,
         )
@@ -134,6 +140,7 @@ class FactcheckResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[FactcheckStreamScoresResponse]:
         """
         Stream Scores
@@ -151,6 +158,7 @@ class FactcheckResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[FactcheckStreamScoresResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -184,7 +192,11 @@ class FactcheckResource(SyncAPIResource):
                 factcheck_stream_scores_params.FactcheckStreamScoresParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=FactcheckStreamScoresResponse,
             stream=True,
@@ -223,6 +235,7 @@ class AsyncFactcheckResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> FactcheckQueryScoresResponse:
         """
         Query Scores
@@ -240,6 +253,7 @@ class AsyncFactcheckResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             FactcheckQueryScoresResponse: Successful Response
@@ -269,7 +283,11 @@ class AsyncFactcheckResource(AsyncAPIResource):
                 factcheck_query_scores_params.FactcheckQueryScoresParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=FactcheckQueryScoresResponse,
         )
@@ -292,6 +310,7 @@ class AsyncFactcheckResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[FactcheckStreamScoresResponse]:
         """
         Stream Scores
@@ -309,6 +328,7 @@ class AsyncFactcheckResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[FactcheckStreamScoresResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -342,7 +362,11 @@ class AsyncFactcheckResource(AsyncAPIResource):
                 factcheck_stream_scores_params.FactcheckStreamScoresParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=FactcheckStreamScoresResponse,
             stream=True,

@@ -55,6 +55,7 @@ class TasksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskListResponse:
         """
         List Project Tasks
@@ -66,13 +67,14 @@ class TasksResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskListResponse: Successful Response
 
         Example:
             ```python
-            task = client.projects.tasks.list(
+            project_tasks = client.projects.tasks.list(
                 project_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
@@ -87,6 +89,7 @@ class TasksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, task_list_params.TaskListParams),
             ),
             cast_to=TaskListResponse,
@@ -112,6 +115,7 @@ class TasksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskCreateResponse:
         """
         Create Project Task
@@ -132,6 +136,7 @@ class TasksResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskCreateResponse: Successful Response
@@ -168,6 +173,7 @@ class TasksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, task_create_params.TaskCreateParams),
             ),
             cast_to=TaskCreateResponse,
@@ -185,6 +191,7 @@ class TasksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskRetrieveResponse:
         """
         Get Project Task
@@ -197,6 +204,7 @@ class TasksResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskRetrieveResponse: Successful Response
@@ -223,6 +231,7 @@ class TasksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, task_retrieve_params.TaskRetrieveParams),
             ),
             cast_to=TaskRetrieveResponse,
@@ -248,6 +257,7 @@ class TasksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskUpdateResponse:
         """
         Update Project Task
@@ -268,6 +278,7 @@ class TasksResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskUpdateResponse: Successful Response
@@ -307,6 +318,7 @@ class TasksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, task_update_params.TaskUpdateParams),
             ),
             cast_to=TaskUpdateResponse,
@@ -324,6 +336,7 @@ class TasksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete Project Task
@@ -336,6 +349,7 @@ class TasksResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Successful Response
@@ -363,6 +377,7 @@ class TasksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, task_delete_params.TaskDeleteParams),
             ),
             cast_to=NoneType,
@@ -382,6 +397,7 @@ class TasksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskUpdateStatusResponse:
         """
         Update Project Task Status
@@ -396,6 +412,7 @@ class TasksResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskUpdateStatusResponse: Successful Response
@@ -430,6 +447,7 @@ class TasksResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform({"category_id": category_id}, task_update_status_params.TaskUpdateStatusParams),
             ),
             cast_to=TaskUpdateStatusResponse,
@@ -456,6 +474,7 @@ class AsyncTasksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskListResponse:
         """
         List Project Tasks
@@ -467,13 +486,14 @@ class AsyncTasksResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskListResponse: Successful Response
 
         Example:
             ```python
-            task = await client.projects.tasks.list(
+            project_tasks = await client.projects.tasks.list(
                 project_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
             )
@@ -488,6 +508,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform({"category_id": category_id}, task_list_params.TaskListParams),
             ),
             cast_to=TaskListResponse,
@@ -513,6 +534,7 @@ class AsyncTasksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskCreateResponse:
         """
         Create Project Task
@@ -533,6 +555,7 @@ class AsyncTasksResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskCreateResponse: Successful Response
@@ -569,6 +592,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform({"category_id": category_id}, task_create_params.TaskCreateParams),
             ),
             cast_to=TaskCreateResponse,
@@ -586,6 +610,7 @@ class AsyncTasksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskRetrieveResponse:
         """
         Get Project Task
@@ -598,6 +623,7 @@ class AsyncTasksResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskRetrieveResponse: Successful Response
@@ -624,6 +650,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, task_retrieve_params.TaskRetrieveParams
                 ),
@@ -651,6 +678,7 @@ class AsyncTasksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskUpdateResponse:
         """
         Update Project Task
@@ -671,6 +699,7 @@ class AsyncTasksResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskUpdateResponse: Successful Response
@@ -710,6 +739,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform({"category_id": category_id}, task_update_params.TaskUpdateParams),
             ),
             cast_to=TaskUpdateResponse,
@@ -727,6 +757,7 @@ class AsyncTasksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> None:
         """
         Delete Project Task
@@ -739,6 +770,7 @@ class AsyncTasksResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Successful Response
@@ -766,6 +798,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform({"category_id": category_id}, task_delete_params.TaskDeleteParams),
             ),
             cast_to=NoneType,
@@ -785,6 +818,7 @@ class AsyncTasksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> TaskUpdateStatusResponse:
         """
         Update Project Task Status
@@ -799,6 +833,7 @@ class AsyncTasksResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             TaskUpdateStatusResponse: Successful Response
@@ -833,6 +868,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"category_id": category_id}, task_update_status_params.TaskUpdateStatusParams
                 ),

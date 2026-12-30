@@ -53,6 +53,7 @@ class YoutubeResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> YoutubeGetChannelsResponse:
         """
         Rank the YouTube channels cited in a category, or the video categories they publish in.
@@ -71,6 +72,7 @@ class YoutubeResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             YoutubeGetChannelsResponse: Successful Response
@@ -101,7 +103,11 @@ class YoutubeResource(SyncAPIResource):
                 youtube_get_channels_params.YoutubeGetChannelsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=YoutubeGetChannelsResponse,
         )
@@ -123,6 +129,7 @@ class YoutubeResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> YoutubeGetVideosResponse:
         """
         Rank cited YouTube videos, for one channel or across all of them.
@@ -140,6 +147,7 @@ class YoutubeResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             YoutubeGetVideosResponse: Successful Response
@@ -170,7 +178,11 @@ class YoutubeResource(SyncAPIResource):
                 youtube_get_videos_params.YoutubeGetVideosParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=YoutubeGetVideosResponse,
         )
@@ -188,6 +200,7 @@ class YoutubeResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> YoutubeGetSummaryResponse:
         """
         Report how much of youtube.com the channel and video rankings account for.
@@ -201,6 +214,7 @@ class YoutubeResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             YoutubeGetSummaryResponse: Successful Response
@@ -226,7 +240,11 @@ class YoutubeResource(SyncAPIResource):
                 youtube_get_summary_params.YoutubeGetSummaryParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=YoutubeGetSummaryResponse,
         )
@@ -259,6 +277,7 @@ class AsyncYoutubeResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> YoutubeGetChannelsResponse:
         """
         Rank the YouTube channels cited in a category, or the video categories they publish in.
@@ -277,6 +296,7 @@ class AsyncYoutubeResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             YoutubeGetChannelsResponse: Successful Response
@@ -307,7 +327,11 @@ class AsyncYoutubeResource(AsyncAPIResource):
                 youtube_get_channels_params.YoutubeGetChannelsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=YoutubeGetChannelsResponse,
         )
@@ -329,6 +353,7 @@ class AsyncYoutubeResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> YoutubeGetVideosResponse:
         """
         Rank cited YouTube videos, for one channel or across all of them.
@@ -346,6 +371,7 @@ class AsyncYoutubeResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             YoutubeGetVideosResponse: Successful Response
@@ -376,7 +402,11 @@ class AsyncYoutubeResource(AsyncAPIResource):
                 youtube_get_videos_params.YoutubeGetVideosParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=YoutubeGetVideosResponse,
         )
@@ -394,6 +424,7 @@ class AsyncYoutubeResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> YoutubeGetSummaryResponse:
         """
         Report how much of youtube.com the channel and video rankings account for.
@@ -407,6 +438,7 @@ class AsyncYoutubeResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             YoutubeGetSummaryResponse: Successful Response
@@ -432,7 +464,11 @@ class AsyncYoutubeResource(AsyncAPIResource):
                 youtube_get_summary_params.YoutubeGetSummaryParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=YoutubeGetSummaryResponse,
         )

@@ -45,11 +45,15 @@ class Prompt(TypedDict, total=False):
     personas: Optional[Iterable[IDOrNameParam]]
     """New persona set. Replaces all existing personas."""
 
-    analysis_types: Optional[List[Literal["visibility", "sentiment", "sentiment_v2", "accuracy"]]]
+    analysis_types: Optional[List[Literal["visibility", "sentiment", "accuracy"]]]
     """New analysis types. Replaces all existing analysis types on the prompt."""
 
     prompt_type: Optional[str]
-    """Deprecated. Use analysis_types instead."""
+    """
+    Deprecated. Use analysis_types instead.
+    
+    Deprecated.
+    """
 
     asset: Optional[IDOrNameParam]
     """Asset reference. Required when analysis_types includes 'sentiment'."""

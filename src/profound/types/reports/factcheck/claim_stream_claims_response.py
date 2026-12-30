@@ -100,7 +100,7 @@ class FactcheckClaimsRowThemeDimensionRef(BaseModel):
     name: Optional[str] = None
 
 
-FactcheckClaimsRowTheme: TypeAlias = Union[str, FactcheckClaimsRowThemeDimensionRef]
+FactcheckClaimsRowTheme: TypeAlias = Union[str, FactcheckClaimsRowThemeDimensionRef, None]
 
 
 class FactcheckClaimsRowTag(BaseModel):

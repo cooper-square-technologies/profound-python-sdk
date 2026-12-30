@@ -47,6 +47,15 @@ AnyMapping = Mapping[str, object]
 ModelT = TypeVar("ModelT", bound=pydantic.BaseModel)
 _T = TypeVar("_T")
 
+AuthTokenProvider = Callable[[], Optional[str]]
+"""
+A zero-argument function a credential client option accepts in place of the string.
+
+The client calls it each time it applies the credential (once per request attempt, retries
+included), so a rotating or fetched token needs no new client. Returning `None` leaves the
+credential unset.
+"""
+
 ArrayFormat = Literal["comma", "repeat", "indices", "brackets"]
 NestedFormat = Literal["dots", "brackets"]
 
@@ -125,6 +134,7 @@ class RequestOptions(TypedDict, total=False):
     idempotency_key: str
     follow_redirects: bool
     security: SecurityOptions
+    body_option_reserved: Sequence[str]
 
 
 # Sentinel class used until PEP 0661 is accepted
@@ -223,9 +233,14 @@ ResponseT = TypeVar(
 
 StrBytesIntFloat = Union[str, bytes, int, float]
 
-# Note: copied from Pydantic
-# https://github.com/pydantic/pydantic/blob/6f31f8f68ef011f84357330186f603ff295312fd/pydantic/main.py#L79
-IncEx: TypeAlias = Union[Set[int], Set[str], Mapping[int, Union["IncEx", bool]], Mapping[str, Union["IncEx", bool]]]
+# The `include` / `exclude` selection `model_dump` takes: a set of field names (or sequence indexes),
+# or a mapping from each one to `True` or a nested selection for that field's own value.
+IncEx: TypeAlias = Union[
+    Set[str],
+    Set[int],
+    Mapping[str, Union["IncEx", bool]],
+    Mapping[int, Union["IncEx", bool]],
+]
 
 PostParser = Callable[[Any], Any]
 

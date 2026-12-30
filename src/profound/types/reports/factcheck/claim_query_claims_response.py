@@ -100,7 +100,7 @@ class DataThemeDimensionRef(BaseModel):
     name: Optional[str] = None
 
 
-DataTheme: TypeAlias = Union[str, DataThemeDimensionRef]
+DataTheme: TypeAlias = Union[str, DataThemeDimensionRef, None]
 
 
 class DataTag(BaseModel):

@@ -53,6 +53,7 @@ class ClaimsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ClaimQueryClaimsResponse:
         """
         Query Claims
@@ -71,6 +72,7 @@ class ClaimsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ClaimQueryClaimsResponse: Successful Response
@@ -101,7 +103,11 @@ class ClaimsResource(SyncAPIResource):
                 claim_query_claims_params.ClaimQueryClaimsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ClaimQueryClaimsResponse,
         )
@@ -124,6 +130,7 @@ class ClaimsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> Stream[ClaimStreamClaimsResponse]:
         """
         Stream Claims
@@ -142,6 +149,7 @@ class ClaimsResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             Stream[ClaimStreamClaimsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -176,7 +184,11 @@ class ClaimsResource(SyncAPIResource):
                 claim_stream_claims_params.ClaimStreamClaimsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ClaimStreamClaimsResponse,
             stream=True,
@@ -211,6 +223,7 @@ class AsyncClaimsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> ClaimQueryClaimsResponse:
         """
         Query Claims
@@ -229,6 +242,7 @@ class AsyncClaimsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             ClaimQueryClaimsResponse: Successful Response
@@ -259,7 +273,11 @@ class AsyncClaimsResource(AsyncAPIResource):
                 claim_query_claims_params.ClaimQueryClaimsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ClaimQueryClaimsResponse,
         )
@@ -282,6 +300,7 @@ class AsyncClaimsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> AsyncStream[ClaimStreamClaimsResponse]:
         """
         Stream Claims
@@ -300,6 +319,7 @@ class AsyncClaimsResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             AsyncStream[ClaimStreamClaimsResponse]: Server-sent events stream. Emits one `summary` event (the report `info` block) first, then one `result` event per row.
@@ -334,7 +354,11 @@ class AsyncClaimsResource(AsyncAPIResource):
                 claim_stream_claims_params.ClaimStreamClaimsParams,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=ClaimStreamClaimsResponse,
             stream=True,

@@ -43,6 +43,7 @@ class OptimizationResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OptimizationListResponse:
         """
         Optimization List
@@ -55,13 +56,14 @@ class OptimizationResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OptimizationListResponse: Successful Response
 
         Example:
             ```python
-            optimization = client.content.optimization.list(
+            content_optimizations = client.content.optimization.list(
                 asset_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 limit=10000,
                 offset=0,
@@ -77,6 +79,7 @@ class OptimizationResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=maybe_transform(
                     {"limit": limit, "offset": offset}, optimization_list_params.OptimizationListParams
                 ),
@@ -95,6 +98,7 @@ class OptimizationResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OptimizationRetrieveResponse:
         """
         Optimization Analysis
@@ -106,6 +110,7 @@ class OptimizationResource(SyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OptimizationRetrieveResponse: Successful Response
@@ -127,7 +132,11 @@ class OptimizationResource(SyncAPIResource):
                 "/v1/content/{asset_id}/optimization/{content_id}", **{"asset_id": asset_id, "content_id": content_id}
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OptimizationRetrieveResponse,
         )
@@ -154,6 +163,7 @@ class AsyncOptimizationResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OptimizationListResponse:
         """
         Optimization List
@@ -166,13 +176,14 @@ class AsyncOptimizationResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OptimizationListResponse: Successful Response
 
         Example:
             ```python
-            optimization = await client.content.optimization.list(
+            content_optimizations = await client.content.optimization.list(
                 asset_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
                 limit=10000,
                 offset=0,
@@ -188,6 +199,7 @@ class AsyncOptimizationResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                max_retries=max_retries,
                 query=await async_maybe_transform(
                     {"limit": limit, "offset": offset}, optimization_list_params.OptimizationListParams
                 ),
@@ -206,6 +218,7 @@ class AsyncOptimizationResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
+        max_retries: int | NotGiven = not_given,
     ) -> OptimizationRetrieveResponse:
         """
         Optimization Analysis
@@ -217,6 +230,7 @@ class AsyncOptimizationResource(AsyncAPIResource):
             extra_query: Send extra query parameters with the request.
             extra_body: Send extra JSON properties with the request.
             timeout: Override the client-level default timeout for this request, in seconds.
+            max_retries: Override the client-level retry count for this request.
 
         Returns:
             OptimizationRetrieveResponse: Successful Response
@@ -238,7 +252,11 @@ class AsyncOptimizationResource(AsyncAPIResource):
                 "/v1/content/{asset_id}/optimization/{content_id}", **{"asset_id": asset_id, "content_id": content_id}
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                max_retries=max_retries,
             ),
             cast_to=OptimizationRetrieveResponse,
         )

@@ -6,9 +6,15 @@ from typing_extensions import Literal
 
 from .._models import BaseModel
 
-from .shared.cursor_pagination import CursorPagination
+__all__ = ["DocumentListResponse", "Data", "Pagination"]
 
-__all__ = ["DocumentListResponse", "Data"]
+
+class Pagination(BaseModel):
+    limit: Optional[int] = None
+    """Maximum number of documents on each page. Default is 20, maximum is 50."""
+
+    next_cursor: Optional[str] = None
+    """Token for the next page. `null` on the last page."""
 
 
 class Data(BaseModel):
@@ -53,5 +59,5 @@ class DocumentListResponse(BaseModel):
     data: List[Data]
     """Documents on this page."""
 
-    pagination: CursorPagination
+    pagination: Pagination
     """Pagination state for fetching the next page."""

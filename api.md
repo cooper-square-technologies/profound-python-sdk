@@ -231,7 +231,7 @@ association is silently dropped.
 | Response | [`OrganizationGetPersonasResponse`](./src/profound/types/organization_get_personas_response.py) |
 
 ```python
-organization = client.organizations.get_personas()
+organization_personas_with_categories = client.organizations.get_personas()
 ```
 
 ### List organizations
@@ -250,7 +250,10 @@ organization = client.organizations.list()
 
 #### Get Categories
 
-Get the organization categories, one row per (category, organization) pair.
+Get categories, one row per (category, organization) pair.
+
+Super-org members discover all categories regardless of organization_ids, including
+categories with no organization association (organization is null).
 
 | Direction | Type |
 | --- | --- |
@@ -327,7 +330,7 @@ category = client.organizations.categories.assets(
 | Response | [`CategoryGetCategoryPersonasResponse`](./src/profound/types/organizations/category_get_category_personas_response.py) |
 
 ```python
-category = client.organizations.categories.get_category_personas(
+category_personas = client.organizations.categories.get_category_personas(
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
 ```
@@ -414,7 +417,7 @@ Get the citation categories for a category: the built-in buckets plus any custom
 | Response | [`CategoryGetCitationCategoriesResponse`](./src/profound/types/organizations/category_get_citation_categories_response.py) |
 
 ```python
-category = client.organizations.categories.get_citation_categories(
+citation_categories = client.organizations.categories.get_citation_categories(
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
 ```
@@ -476,8 +479,8 @@ for event in stream:
 Get citations for a given category.
 
 The ``mentioned`` filter supports ``is true`` and ``is false``. It uses the
-latest page analysis available at or before ``end_date``; pages without an
-analysis by then are excluded from both values. ``citation_share`` keeps all
+latest completed analysis or, if none exists, the latest legacy check,
+regardless of ``end_date``. Unchecked URLs match neither value. ``citation_share`` keeps all
 otherwise eligible citations in its denominator when this filter is used.
 
 | Direction | Type |
@@ -500,6 +503,10 @@ report = client.reports.citations(
 ### Query Visibility
 
 Query visibility report.
+
+In categories that score share of voice at one brand-hierarchy level, sub-brands below that level have a
+share_of_voice of 0. `/v2/reports/visibility` leaves them out and refuses a request that
+selects them.
 
 | Direction | Type |
 | --- | --- |
@@ -1111,13 +1118,14 @@ for event in stream:
 
 ```python
 accuracy = client.reports.accuracy.create_overview(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     group_by="period",
 )
 ```
@@ -1131,13 +1139,14 @@ accuracy = client.reports.accuracy.create_overview(
 
 ```python
 accuracy = client.reports.accuracy.create_breakdown(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     breakdown_by="citation",
     limit=10,
     offset=0,
@@ -1156,7 +1165,7 @@ accuracy = client.reports.accuracy.create_breakdown(
 ```python
 accuracy = client.reports.accuracy.create_citation_analysis(
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
-    clean_href="",
+    clean_href="x",
     start_date="",
     end_date="",
 )
@@ -1186,13 +1195,15 @@ accuracy = client.reports.accuracy.create_topic_ids(
 
 ```python
 accuracy = client.reports.accuracy.create_inaccurate_themes(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
+    verification_status="inaccurate",
     limit=10,
     offset=0,
     sort_by="response_share",
@@ -1209,16 +1220,20 @@ accuracy = client.reports.accuracy.create_inaccurate_themes(
 
 ```python
 accuracy = client.reports.accuracy.create_inaccurate_clusters(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
+    verification_status="inaccurate",
     limit=5000,
     offset=0,
     include_models=False,
+    include_citations=True,
+    include_citation_hostnames=True,
 )
 ```
 
@@ -1231,13 +1246,14 @@ accuracy = client.reports.accuracy.create_inaccurate_clusters(
 
 ```python
 accuracy = client.reports.accuracy.create_inaccuracy_drivers(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     limit=5,
 )
 ```
@@ -1251,13 +1267,14 @@ accuracy = client.reports.accuracy.create_inaccuracy_drivers(
 
 ```python
 accuracy = client.reports.accuracy.create_top_inaccurate_claims(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     limit=5,
 )
 ```
@@ -1271,14 +1288,16 @@ accuracy = client.reports.accuracy.create_top_inaccurate_claims(
 
 ```python
 accuracy = client.reports.accuracy.create_claim_breakdown(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     cluster_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    verification_status="inaccurate",
 )
 ```
 
@@ -1291,13 +1310,14 @@ accuracy = client.reports.accuracy.create_claim_breakdown(
 
 ```python
 accuracy = client.reports.accuracy.create_claim_citations(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     cluster_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     limit=10,
     offset=0,
@@ -1313,14 +1333,15 @@ accuracy = client.reports.accuracy.create_claim_citations(
 | Response | [`AccuracyCreateClusterExampleRunsResponse`](./src/profound/types/reports/accuracy_create_cluster_example_runs_response.py) |
 
 ```python
-accuracy = client.reports.accuracy.create_cluster_example_runs(
+cluster_example_runs = client.reports.accuracy.create_cluster_example_runs(
+    citation_category_taxonomy="legacy",
     start_date="",
     end_date="",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     exclude_topic_ids=False,
     tag_filter_type="any",
-    include_no_tag=False,
-    include_no_persona=False,
+    include_no_tag=True,
+    include_no_persona=True,
     cluster_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     limit=20,
     offset=0,
@@ -1335,7 +1356,7 @@ accuracy = client.reports.accuracy.create_cluster_example_runs(
 | Response | [`AccuracyCreateClusterVerificationPairsResponse`](./src/profound/types/reports/accuracy_create_cluster_verification_pairs_response.py) |
 
 ```python
-accuracy = client.reports.accuracy.create_cluster_verification_pairs(
+cluster_verification_pairs = client.reports.accuracy.create_cluster_verification_pairs(
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     cluster_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
@@ -1492,7 +1513,7 @@ youtube = client.reports.social.youtube.get_summary(
 | Response | [`OptimizationListResponse`](./src/profound/types/content/optimization_list_response.py) |
 
 ```python
-optimization = client.content.optimization.list(
+content_optimizations = client.content.optimization.list(
     asset_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     limit=10000,
     offset=0,
@@ -1528,7 +1549,7 @@ published yet.
 | Response | [`AgentListResponse`](./src/profound/types/agent_list_response.py) |
 
 ```python
-agent = client.agents.list(
+agents = client.agents.list(
     limit=100,
 )
 ```
@@ -1677,9 +1698,9 @@ run = client.agents.runs.retrieve(
 
 List the node types available for building agents.
 
-The set is deterministic and does not depend on the caller, so the response
-is safe to cache across sessions. Integration-dependent and dynamic-schema
-node types are intentionally excluded in v1.
+Amazon Selling Partner nodes are omitted unless `showAmazonSellingPartnerIntegration`
+is enabled for one of the caller's organizations. Dynamic-schema node types stay
+excluded in v1.
 
 | Direction | Type |
 | --- | --- |
@@ -1847,13 +1868,10 @@ project = client.projects.list(
 
 | Direction | Type |
 | --- | --- |
-| Request | [`ProjectCreateParams`](./src/profound/types/project_create_params.py) |
 | Response | [`ProjectCreateResponse`](./src/profound/types/project_create_response.py) |
 
 ```python
-project = client.projects.create(
-    category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
-)
+project = client.projects.create()
 ```
 
 ### Get Project
@@ -1931,28 +1949,21 @@ project = client.projects.unarchive(
 
 | Direction | Type |
 | --- | --- |
-| Request | [`GenerationListParams`](./src/profound/types/projects/generation_list_params.py) |
 | Response | [`GenerationListResponse`](./src/profound/types/projects/generation_list_response.py) |
 
 ```python
-generation = client.projects.generations.list(
-    category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
-    limit=100,
-    offset=0,
-)
+generation = client.projects.generations.list()
 ```
 
 #### Get Project Generation Status
 
 | Direction | Type |
 | --- | --- |
-| Request | [`GenerationRetrieveParams`](./src/profound/types/projects/generation_retrieve_params.py) |
 | Response | [`GenerationRetrieveResponse`](./src/profound/types/projects/generation_retrieve_response.py) |
 
 ```python
 generation = client.projects.generations.retrieve(
     run_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
-    category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
 ```
 
@@ -1966,7 +1977,7 @@ generation = client.projects.generations.retrieve(
 | Response | [`TaskListResponse`](./src/profound/types/projects/task_list_response.py) |
 
 ```python
-task = client.projects.tasks.list(
+project_tasks = client.projects.tasks.list(
     project_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     category_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
 )
@@ -2063,26 +2074,22 @@ Each row's `integration_id` is the value a hub-backed node needs bound to it.
 | Response | [`IntegrationListResponse`](./src/profound/types/integration_list_response.py) |
 
 ```python
-integration = client.integrations.list()
+integrations = client.integrations.list()
 ```
 
 ## `Documents`
 
 ### Create a document
 
-Create a Profound document with markdown content.
+Create a document with markdown content.
 
-`organization_id` is required and you must be a member of it. You choose the
-document's `id`, and creation is idempotent on it: repeating the request returns
-the existing document rather than creating a second one.
+You choose the document's `id`, and you must be a member of `organization_id`.
+Repeating a request with the same `id` is safe: it returns the existing document
+unchanged, also with a `201`, so a `201` does not confirm that a new document was
+created.
 
-New documents are visible only to their creator; share them from the Profound app,
-or open one with the `url` in the response.
-
-A `201` response does not confirm that a new document was created: it is also
-returned when `id` already existed, in which case the existing document comes
-back unchanged. Upstream gives no signal to tell the two apart, so this endpoint
-does not claim to either — it is safe to retry with the same `id` either way.
+New documents are visible only to their creator. To share one, open it in the
+Profound app with the `url` in the response.
 
 | Direction | Type |
 | --- | --- |
@@ -2100,20 +2107,12 @@ document = client.documents.create(
 
 ### List documents
 
-List documents visible to your organization, newest-modified-first.
+List the documents you can access in an organization, most recently modified first.
 
-Documents are ordered by last-modified time, most recent first, with no other
-sort option. This is a walk over a live, mutable collection: a document created
-or modified while you are paging can shift which page it lands on, so a single
-walk may show it to you twice or, rarely, skip it.
-
-This response never includes a total count. Upstream counts totals before
-applying your organization's access filter, so a total, or treating a short
-page as the last one, would misreport what you can actually see. Keep
-following `pagination.next_cursor` until it comes back null — that, and not
-a short or even an empty page, is the end of the walk. A page whose rows the
-access filter removed entirely is empty while later pages still hold
-documents, so the last page of a walk may legitimately be an empty one.
+To get every document, follow `pagination.next_cursor` until it is `null`. A page
+can be short or empty while later pages still have documents. A document modified
+while you are paging can appear twice or, rarely, be skipped. The response does not
+include a total count.
 
 | Direction | Type |
 | --- | --- |
@@ -2121,7 +2120,7 @@ documents, so the last page of a walk may legitimately be an empty one.
 | Response | [`DocumentListResponse`](./src/profound/types/document_list_response.py) |
 
 ```python
-document = client.documents.list(
+documents = client.documents.list(
     organization_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
     limit=20,
 )
@@ -2129,14 +2128,11 @@ document = client.documents.list(
 
 ### Read a document
 
-Read a document: its metadata, its default tab's body, its other tabs, its comments, and its version hash.
+Read a document's content, tabs, comments, and metadata.
 
-You can read any document you have access to in the Profound app, including ones
-created there rather than through this API.
-
-By default this is a preview: the body is truncated to save your context, and the
-version hash is withheld so a preview alone can never be used to replace a document
-blindly. Pass `preview=false` when you intend to write.
+You can read any document you can access in the Profound app. By default, the
+response is a preview with long text cut short. Pass `preview=false` to get the
+full text and the `version_hash`.
 
 | Direction | Type |
 | --- | --- |
@@ -2155,15 +2151,14 @@ document = client.documents.retrieve(
 
 ### Rename or reshare a document
 
-Rename a document, change who can see it, or both in one call.
+Rename a document, change who can see it, or both.
 
-Renaming sets a permanent lock on the title, and changing visibility can silently
-change who has access — see the `name` and `visibility` field descriptions for what
-each one does before you use it.
+Renaming permanently locks the title, and changing visibility can change who has
+access. Check the `name` and `visibility` field descriptions before you use them.
 
-Renaming needs edit access; changing visibility is creator-only, and upstream
-enforces it. You can act on a document this API created, or one you created
-yourself in the Profound app — not one merely shared with you.
+Renaming needs edit access. Only the creator can change visibility. You can update a
+document created through this API or one you created yourself, but not one that is
+only shared with you.
 
 | Direction | Type |
 | --- | --- |
@@ -2181,25 +2176,15 @@ document = client.documents.update(
 
 Delete a document created through this integration.
 
-Only documents created through this integration can be deleted here. A document
-created in the Profound app can never be deleted through this route, even by the
-person who owns it — creation provenance is stamped once, at creation, and is never
-backfilled onto documents made another way.
+Deleting is creator-only. A document created in the Profound app can't be deleted
+here, even by the person who owns it. The delete is soft, but there is no restore
+through any API, so treat it as final.
 
-The delete is soft: the row is marked deleted at the storage layer rather than
-destroyed. There is no restore through this API, or any other — treat a delete as
-final even though the data itself is not gone.
-
-A 404 means the document is not visible to you at all. It covers three cases the
-response does not distinguish, on purpose: the document never existed, it was
-already deleted by an earlier call to this same route, or it exists but your
-credential resolves no role on it. Deleting the same document twice returns 404 on
-the second call, not a second 204.
-
-A 403 means the opposite: the document is visible to you but not deletable here,
-and the message says which rule refused — it was not created through this
-integration, or you are not its creator. Deleting is creator-only, so edit access
-is not enough to remove a document out from under its owner.
+- `404`: the document is not visible to you. It never existed, was already deleted,
+  or you don't have access to it. Deleting the same document twice returns a `404`,
+  not a second 204.
+- `403`: the document is visible to you, but you can't delete it here. The message
+  says why.
 
 | Direction | Type |
 | --- | --- |
@@ -2214,31 +2199,21 @@ client.documents.delete(
 
 ### Replace a document's content
 
-Overwrite a document's entire body with new markdown, replacing what it held before.
+Replace a document's entire body with new markdown.
 
-This is a whole-body replace, not a patch: send the complete new text every time. An
-empty `content_markdown` is valid and clears the document.
+Send the complete text every time. An empty `content_markdown` clears the document.
 
-Two destructive side effects apply on every call, regardless of what you send:
+Every call also:
 
-- The document collapses to its default tab. Every non-default tab is deleted, and
-  the comments map is cleared for **all** tabs, including the default one — a
-  document with a live comment thread on any tab loses it.
-- `skip_title_sync` defaults to `false`, matching the Profound app: the title follows
-  the new content's first heading, so a replace silently renames the document unless
-  the heading matches the current title or `skip_title_sync` is set.
+- Deletes every tab except the default one, and clears the comments on **all** tabs.
+- Renames the document to match the first heading in the new content, unless
+  `skip_title_sync` is `true`.
 
-There is no compare-and-swap: this call does not accept a precondition, and nothing
-stops two concurrent replaces from silently overwriting each other last-writer-wins.
-Upstream's own `version_hash` documentation says as much — the token is "still a
-change detector rather than a precondition: a caller must not treat a matching token
-as licence to overwrite blindly, because it names the room at a moment cortex
-observed and not the moment its own write lands." Sending a `working_version_hash`
-(or any spelling of it) is rejected with a `400` naming this rather than accepted
-and silently discarded, which is what happens on the upstream route this wraps.
+The last write wins. There is no version check, and sending a `working_version_hash`
+returns a `400`.
 
-You can replace a document this API created, or one you created yourself directly —
-not merely one shared with you.
+You can replace a document created through this API or one you created yourself, but
+not one that is only shared with you.
 
 | Direction | Type |
 | --- | --- |
@@ -2296,10 +2271,10 @@ omitted for privacy.
 
 ```python
 volume = client.prompt_volumes.volume.on_the_fly(
-    keyword="",
     matching_type="exact_match",
     start_date="2024-01-01",
     end_date="2024-01-01",
+    keyword="x",
 )
 ```
 
@@ -2319,9 +2294,9 @@ are omitted for privacy. Doesn't use the daily keyword allowance.
 
 ```python
 intent = client.prompt_volumes.intents.on_the_fly(
-    keyword="",
     matching_type="exact_match",
     start_date="2024-01-01",
     end_date="2024-01-01",
+    keyword="x",
 )
 ```
