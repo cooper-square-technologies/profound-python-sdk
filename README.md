@@ -100,8 +100,8 @@ Pass credentials to the generated client constructor. Environment variables are 
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | `str \| None` | - | Credential for the APIKeyHeader scheme. Defaults to PROFOUND_API_KEY. |
-| `access_token` | `str \| None` | - | Credential for the BearerAuth scheme. Defaults to PROFOUND_ACCESS_TOKEN. |
+| `api_key` | `str \| AuthTokenProvider \| None` | - | Credential for the APIKeyHeader scheme. Defaults to PROFOUND_API_KEY. |
+| `access_token` | `str \| AuthTokenProvider \| None` | - | Credential for the BearerAuth scheme. Defaults to PROFOUND_ACCESS_TOKEN. |
 
 Declared schemes:
 
@@ -138,7 +138,7 @@ except APIStatusError as err:
     raise
 ```
 
-Documented error statuses: `410`, `422`, `503`.
+Documented error statuses: `400`, `403`, `404`, `410`, `422`, `503`.
 
 <br />
 
@@ -157,8 +157,8 @@ client = Profound(
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `api_key` | `str \| None` | `os.environ.get("PROFOUND_API_KEY")` | Credential for the APIKeyHeader scheme. |
-| `access_token` | `str \| None` | `os.environ.get("PROFOUND_ACCESS_TOKEN")` | Credential for the BearerAuth scheme. |
+| `api_key` | `str \| AuthTokenProvider \| None` | `os.environ.get("PROFOUND_API_KEY")` | Credential for the APIKeyHeader scheme. |
+| `access_token` | `str \| AuthTokenProvider \| None` | `os.environ.get("PROFOUND_ACCESS_TOKEN")` | Credential for the BearerAuth scheme. |
 | `base_url` | `str \| httpx.URL \| None` | - | Override the default API base URL. |
 | `timeout` | `float \| Timeout \| None` | `60.0` | Maximum time in seconds to wait for a response before aborting a request. |
 | `max_retries` | `int` | `2` | Number of retries for temporary failures. |

@@ -6,6 +6,7 @@ import logging
 from typing import Any, cast
 from collections.abc import Mapping
 
+# The printed-URL mask, the same token for userinfo, query values and credential headers.
 REDACTED = "***"
 
 # Credential headers, lower-cased: the conventional ones plus every header this SDK's auth schemes
@@ -18,55 +19,111 @@ _REDACTED_HEADERS: frozenset[str] = frozenset(
 # A credential there is worse off than one in a header: httpx logs every request URL at `info`.
 _REDACTED_QUERY: tuple[str, ...] = ()
 
-# The user part of a URL's authority, where a token often rides (`https://user:token@host`). Stops
-# at `/`, `?`, `#` and whitespace, so an `@` in a path or query is left alone.
-_USERINFO = re.compile(r"(//)[^/?#@\s]+@")
+# Query parameter names that carry a credential in any API (`access_token`, `api_key`, the S3 and GCS
+# signing fields), masked beside the SDK's own: a server can echo a URL signed by another service.
+_COMMON_QUERY: tuple[str, ...] = (
+    "access_token",
+    "api-key",
+    "api_key",
+    "apikey",
+    "auth",
+    "auth_token",
+    "client_assertion",
+    "client_secret",
+    "id_token",
+    "key",
+    "password",
+    "private_token",
+    "refresh_token",
+    "secret",
+    "sig",
+    "signature",
+    "token",
+    "x-amz-credential",
+    "x-amz-security-token",
+    "x-amz-signature",
+    "x-api-key",
+    "x-goog-credential",
+    "x-goog-signature",
+)
+
+# Lower-cases ASCII letters only, leaving every other character and the text's length as they are.
+_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+# Every query parameter name whose value is masked, ASCII-lower-cased: keys match ignoring ASCII case
+# only, so no Unicode folding (the Kelvin sign is no `k`) makes an unrelated name a credential.
+_SECRET_QUERY: frozenset[str] = frozenset(
+    name.translate(_ASCII_LOWER) for name in (*_REDACTED_QUERY, *_COMMON_QUERY) if name
+)
+
+# Where a userinfo run can start: `//`, or `\/\/` as an encoder that escapes slashes writes it in JSON.
+_RUN_START = re.compile(r"//|\\/\\/")
+
+# A userinfo run's characters: everything up to whitespace, `"`, `<`, `>`, a backtick, `?` or `#`.
+# `/`, `:`, `,`, `'`, `;`, `)` and `@` continue it, since a password can hold any of them. ASCII
+# whitespace only, as the printed-URL rule counts it, so a no-break space does not end a password.
+_RUN_BODY = re.compile(r"[^\s\"<>`?#]*", re.ASCII)
 
 # How deep `_redact_value` follows nested mappings and sequences before it falls back to masking
 # the value's text, so a self-referencing structure cannot recurse without end.
 _MAX_DEPTH = 8
 
 
+def _char_spellings(char: str) -> list[str]:
+    """The ways one character of a credential name can be written: as itself or percent-encoded.
+
+    Encoded at any depth and in either hex case (`k`, `%6B`, `%6b`, `%256B`), a non-ASCII character
+    as its UTF-8 bytes. A lone surrogate has no UTF-8 bytes, so it is matched only as written: this
+    runs at import time, and a spec can name a scheme that way.
+    """
+    try:
+        utf8 = char.encode("utf-8")
+    except UnicodeEncodeError:
+        return [re.escape(char)]
+    return [re.escape(char), "".join(f"%(?:25)*(?i:{byte:02x})" for byte in utf8)]
+
+
 def _name_pattern(name: str) -> str:
     """A pattern matching one credential query name in every spelling a URL can carry it in.
 
-    Each character as written or percent-encoded, at any depth and in either hex case (`k`, `%6B`,
-    `%6b`, `%256B`), and a space also as `+`. A non-ASCII character is matched as written or as its
-    UTF-8 bytes encoded. A lone surrogate has no UTF-8 bytes, so it is matched only as written:
-    this runs at import time, and a spec can name a scheme that way. Only the hex ignores case, not
-    the name.
+    Each character as written or percent-encoded (`_char_spellings`), an ASCII letter in either case
+    (keys match ignoring ASCII case only), and a space also as `+`.
     """
     parts: list[str] = []
     for char in name:
-        try:
-            utf8 = char.encode("utf-8")
-        except UnicodeEncodeError:
-            utf8 = b""
-        encoded = "".join(f"%(?:25)*(?i:{byte:02x})" for byte in utf8)
-        alternatives = f"|{encoded}" if encoded else ""
-        plus = "|\\+" if char == " " else ""
-        parts.append(f"(?:{re.escape(char)}{alternatives}{plus})")
+        spellings = _char_spellings(char)
+        if char.isascii() and char.isalpha():
+            other = char.swapcase()
+            spellings += [spelling for spelling in _char_spellings(other) if spelling not in spellings]
+        if char == " ":
+            spellings.append("\\+")
+        parts.append(f"(?:{'|'.join(spellings)})")
     return "".join(parts)
 
 
 def _query_pattern() -> re.Pattern[str] | None:
     """The pattern behind `redact()`'s query masking, or `None` when no credential is placed in the query."""
-    names = [_name_pattern(name) for name in _REDACTED_QUERY if name]
+    names = [_name_pattern(name) for name in (*_REDACTED_QUERY, *_COMMON_QUERY) if name]
     if not names:
         return None
-    # A name counts after a separator, `?`, `&` or `;`, either literal or percent-encoded any number
-    # of times over (`%3F`, `%253F`), since a server can echo a whole URL encoded inside another
-    # parameter's value, as a redirect's `return_to` does. `;` also counts as a separator; masking an
-    # unrelated `;name=` value as well is harmless. The `=` after it can be encoded the same way. The
-    # value then runs to the next literal `&`, `#` or whitespace: an encoded `%26` may end a nested
-    # value, but stopping there would leak the rest of a value a sloppy encoder left half-encoded,
-    # and masking too much is harmless. `<`, `>` and `"` end it too, since no valid URL carries them
-    # unencoded, so a `Link` header's `<url>` keeps its closing delimiter. `'` does not: a query value
-    # can hold it raw. A JSON-escaped `\u0026` (hex digits in either case) separates too, since
-    # `encoding/json` and others write `&` that way in a URL quoted inside a JSON body. No quantifier
-    # nests inside another, so matching stays linear on hostile input.
+    # A name counts after a separator: `?`, `&`, `#` (a token in a fragment, `#access_token=...`) or
+    # the JSON escape `\u0026`, as the printed-URL rule in the generator's security guide sets out,
+    # the `\u` as written and its hex digits in either case, since `encoding/json` and others write
+    # `&` that way in a URL quoted inside a JSON body. This SDK also counts `;` and every separator
+    # percent-encoded any number of times over (`%3F`, `%253F`), since a server can echo a whole URL
+    # encoded inside another parameter's value, as a redirect's `return_to` does; masking an
+    # unrelated `;name=` value as well is harmless. The `=` after the name can be encoded the same
+    # way. The value then runs to the next `&`, `#`, ASCII whitespace, `"`, `<`, `>`, backtick,
+    # or the JSON escape of `&`, `<` or `>` (`\u0026`, `\u003c`, `\u003e`, the `\u` as written):
+    # an encoded `%26` may end a nested value, but stopping there would leak the rest of a value a
+    # sloppy encoder left half-encoded, and masking too much is harmless. `'` and `)` do not end it:
+    # a query value can hold them raw. No quantifier nests inside another, and the value's lookahead
+    # has a fixed length, so matching stays linear on hostile input.
     return re.compile(
-        r"((?:[?&;]|%(?:25)*(?i:3f|26|3b)|\\(?i:u0026))(?:" + "|".join(names) + r")(?:=|%(?:25)*(?i:3d)))[^&#\s<>\"]*"
+        r"((?:[?&;#]|%(?:25)*(?i:3f|26|3b)|\\u(?i:0026))(?:"
+        + "|".join(names)
+        + r")(?:=|%(?:25)*(?i:3d)))(?:(?!\\u(?i:0026|003c|003e))[^&#\s\"<>`])*",
+        re.ASCII,
     )
 
 
@@ -80,12 +137,76 @@ _QUERY = _query_pattern()
 _BYTE_PAIR = re.compile(r"""(\(b?['"])([^'"\\]*)(['"],\s*)(b?)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")(\))""")
 
 
+def _ascii_lower(text: str) -> str:
+    """`text` with ASCII letters lower-cased and nothing else touched, so its length never changes."""
+    return text.translate(_ASCII_LOWER)
+
+
+def _redact_userinfo(text: str, *, cut: bool = False) -> str:
+    """Masks the userinfo of every URL in `text`, the printed-URL rule's first pass.
+
+    A run starts at each `//` or `\\/\\/` and continues to whitespace, `"`, `<`, `>`, a backtick,
+    `?` or `#`; everything between the slashes and the run's last `@` becomes `REDACTED`, user name
+    and password together, an empty one too. The last `@`, not the first, because a password can
+    hold `@`, `/` or `://`; an `@` in a path masks the host with it, which over-masks rather than
+    leaking. `file:` followed by a third slash has an empty authority, so its `//` starts no run and
+    a stack frame keeps its path; the scan resumes at that third slash. Written as a scan, each run's
+    `@` searched for within the run only, so it stays linear on a long text with no `@`.
+
+    `cut` says the text was cut short (an error body read to its size limit or deadline), so a run
+    that reaches its end may have lost the `@` the cut fell before, or the last of several `@`s in a
+    password: that last run is masked whole, `@` or not.
+    """
+    parts: list[str] = []
+    index = 0
+    while True:
+        found = _RUN_START.search(text, index)
+        if found is None:
+            parts.append(text[index:])
+            return "".join(parts)
+        start = found.end()
+        if (
+            found.start() >= 5
+            and _ascii_lower(text[found.start() - 5 : found.start()]) == "file:"
+            and (text.startswith("/", start) or text.startswith("\\/", start))
+        ):
+            parts.append(text[index:start])
+            index = start
+            continue
+        body = _RUN_BODY.match(text, start)
+        end = body.end() if body else start
+        at = text.rfind("@", start, end)
+        if cut and end == len(text):
+            parts.append(text[index:start])
+            parts.append(REDACTED)
+        elif at < 0:
+            parts.append(text[index:end])
+        else:
+            parts.append(text[index:start])
+            parts.append(REDACTED)
+            parts.append(text[at:end])
+        index = end
+
+
 def _redact_plain(text: str) -> str:
-    """Masks URL userinfo and every credential query value in `text`."""
-    text = _USERINFO.sub(r"\1" + REDACTED + "@", text)
+    """Masks URL userinfo, then every credential query value, in `text`."""
+    text = _redact_userinfo(text)
     if _QUERY is None:
         return text
     return _QUERY.sub(r"\1" + REDACTED, text)
+
+
+def redact_cut(text: str) -> str:
+    """`redact()` for text cut short, such as an error body read only to its size limit or deadline.
+
+    A cut between a URL's `//` and its `@` leaves a userinfo run with no `@`, which `redact()` cannot
+    tell from an ordinary URL ending the text and so prints as it is: half a password. A cut inside a
+    password that holds `@` would print its tail after that `@`. Here a run that reaches the end of
+    the text is masked whole, whatever it holds. Only for cut text, since on whole text that would
+    mask the host of every URL a message ends with.
+    """
+    text = _redact_userinfo(text, cut=True)
+    return redact(text)
 
 
 def _redact_pair(match: re.Match[str]) -> str:
@@ -117,8 +238,8 @@ def redact(text: str) -> str:
 
 
 def _is_secret_key(key: object) -> bool:
-    """Whether a mapping key names a credential: a redacted header (any case) or query parameter."""
-    return isinstance(key, str) and (key.lower() in _REDACTED_HEADERS or key in _REDACTED_QUERY)
+    """Whether a mapping key names a credential: a redacted header or query parameter, ignoring case."""
+    return isinstance(key, str) and (key.lower() in _REDACTED_HEADERS or _ascii_lower(key) in _SECRET_QUERY)
 
 
 def _is_secret_header(name: object) -> bool:

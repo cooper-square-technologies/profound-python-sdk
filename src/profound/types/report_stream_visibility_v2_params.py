@@ -18,16 +18,18 @@ class ReportStreamVisibilityV2Params(TypedDict, total=False):
     end_date: Required[str]
     """YYYY-MM-DD, ET, inclusive"""
 
-    group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]]
+    group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]]
+    """`tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned."""
 
     metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]]
 
     interval: Literal["day", "week", "month"]
 
     scope: Literal["owned", "all"]
+    """Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand."""
 
     assets: Optional[Assets]
-    """A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`."""
+    """A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0."""
 
     filter: Optional[Filter]
     """A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group."""

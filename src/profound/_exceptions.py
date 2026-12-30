@@ -6,6 +6,8 @@ from typing_extensions import Literal
 
 import httpx
 
+from ._utils._logs import redact
+
 __all__ = [
     "BadRequestError",
     "AuthenticationError",
@@ -40,6 +42,10 @@ class APIError(ProfoundError):
     """
 
     def __init__(self, message: str, request: httpx.Request, *, body: object | None) -> None:  # noqa: ARG002
+        # The message is printed (a traceback, a log line, an error tracker), and a status error's is
+        # built from the server's body, which can quote a URL with its userinfo or a query credential:
+        # both are masked here by the same rule as the log. `request` and `body` keep their real values.
+        message = redact(message)
         super().__init__(message)
         self.request = request
         self.message = message

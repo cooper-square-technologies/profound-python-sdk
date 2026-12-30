@@ -173,8 +173,8 @@ class ReportsResource(SyncAPIResource):
         Get citations for a given category.
 
         The ``mentioned`` filter supports ``is true`` and ``is false``. It uses the
-        latest page analysis available at or before ``end_date``; pages without an
-        analysis by then are excluded from both values. ``citation_share`` keeps all
+        latest completed analysis or, if none exists, the latest legacy check,
+        regardless of ``end_date``. Unchecked URLs match neither value. ``citation_share`` keeps all
         otherwise eligible citations in its denominator when this filter is used.
 
         Args:
@@ -274,6 +274,10 @@ class ReportsResource(SyncAPIResource):
     ) -> ReportResponse:
         """
         Query visibility report.
+
+        In categories that score share of voice at one brand-hierarchy level, sub-brands below that level have a
+        share_of_voice of 0. `/v2/reports/visibility` leaves them out and refuses a request that
+        selects them.
 
         Args:
             date_interval: Date interval for the report. (only used with date dimension)
@@ -1205,7 +1209,7 @@ class ReportsResource(SyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -1230,11 +1234,11 @@ class ReportsResource(SyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -1715,7 +1719,7 @@ class ReportsResource(SyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -1740,11 +1744,11 @@ class ReportsResource(SyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -2154,8 +2158,8 @@ class AsyncReportsResource(AsyncAPIResource):
         Get citations for a given category.
 
         The ``mentioned`` filter supports ``is true`` and ``is false``. It uses the
-        latest page analysis available at or before ``end_date``; pages without an
-        analysis by then are excluded from both values. ``citation_share`` keeps all
+        latest completed analysis or, if none exists, the latest legacy check,
+        regardless of ``end_date``. Unchecked URLs match neither value. ``citation_share`` keeps all
         otherwise eligible citations in its denominator when this filter is used.
 
         Args:
@@ -2255,6 +2259,10 @@ class AsyncReportsResource(AsyncAPIResource):
     ) -> ReportResponse:
         """
         Query visibility report.
+
+        In categories that score share of voice at one brand-hierarchy level, sub-brands below that level have a
+        share_of_voice of 0. `/v2/reports/visibility` leaves them out and refuses a request that
+        selects them.
 
         Args:
             date_interval: Date interval for the report. (only used with date dimension)
@@ -3186,7 +3194,7 @@ class AsyncReportsResource(AsyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -3211,11 +3219,11 @@ class AsyncReportsResource(AsyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
@@ -3696,7 +3704,7 @@ class AsyncReportsResource(AsyncAPIResource):
         category_id: str,
         start_date: str,
         end_date: str,
-        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona"]] | Omit = omit,
+        group_by: List[Literal["date", "model", "topic", "region", "prompt", "persona", "tag"]] | Omit = omit,
         metrics: Optional[List[Literal["visibility_score", "share_of_voice", "average_position"]]] | Omit = omit,
         interval: Literal["day", "week", "month"] | Omit = omit,
         scope: Literal["owned", "all"] | Omit = omit,
@@ -3721,11 +3729,11 @@ class AsyncReportsResource(AsyncAPIResource):
             category_id: Body parameter.
             start_date: YYYY-MM-DD, ET, inclusive
             end_date: YYYY-MM-DD, ET, inclusive
-            group_by: Body parameter.
+            group_by: `tag` returns one row per prompt tag. A prompt counts in every tag it carries, so tag rows must not be added together. Prompts without a tag are left out. Filtering to specific tags returns only those tags; a negated tag filter, or an `or` that mixes tags with other fields, does not limit the tags returned.
             metrics: Body parameter.
             interval: Body parameter.
-            scope: Body parameter.
-            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`.
+            scope: Assets to return when `assets` is not set. Like the dashboard, both leave out sub-brands below the hierarchy level of the category's main brand.
+            assets: A name (`is`), a list (`in`), or {op,value} with op `is`/`in`/`not_in`. Every selected asset is returned. A selected sub-brand below the main brand's level has no rank. In categories that count share of voice only at the main brand's level, selecting such a sub-brand gets a 422, because it has no share of its own at that level. `/v1/reports/visibility` gives it a share of 0.
             filter: A leaf (`field`/`op`/`value`) or an `and`/`or`/`not` group.
             sort: Body parameter.
             limit: Page size; default 10, max 50.
