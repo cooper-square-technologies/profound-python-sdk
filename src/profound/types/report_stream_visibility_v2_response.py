@@ -19,7 +19,14 @@ __all__ = [
     "VisibilityRowRegion",
     "VisibilityRowPrompt",
     "VisibilityRowPersona",
+    "VisibilityRowTag",
 ]
+
+
+class VisibilityRowTag(BaseModel):
+    id: Optional[str] = None
+
+    name: Optional[str] = None
 
 
 class VisibilityRowPersona(BaseModel):
@@ -63,7 +70,7 @@ class VisibilityRow(BaseModel):
     asset: Optional[VisibilityRowAsset] = None
 
     rank: Optional[int] = None
-    """Asset rank (only when not grouped)."""
+    """Asset rank among assets at the main brand's hierarchy level (only when not grouped); null for a selected sub-brand below that level."""
 
     date: Optional[str] = None
 
@@ -80,6 +87,9 @@ class VisibilityRow(BaseModel):
     """An ``{id, name}`` reference for a grouped dimension value."""
 
     persona: Optional[VisibilityRowPersona] = None
+    """An ``{id, name}`` reference for a grouped dimension value."""
+
+    tag: Optional[VisibilityRowTag] = None
     """An ``{id, name}`` reference for a grouped dimension value."""
 
     visibility_score: Optional[float] = None

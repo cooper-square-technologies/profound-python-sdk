@@ -133,9 +133,15 @@ from .shared.topic_id_filter import TopicIDFilter as TopicIDFilter
 # names their annotations mention are all bound by the time the model schema is built.
 if _compat.PYDANTIC_V1:
     reports.accuracy_create_overview_response.AccuracyCreateOverviewResponse.update_forward_refs()  # type: ignore
+    reports.accuracy_create_overview_response.TrendByPeriod.update_forward_refs()  # type: ignore
     prompt_volumes.volume_on_the_fly_response.VolumeOnTheFlyResponse.update_forward_refs()  # type: ignore
+    prompt_volumes.volume_on_the_fly_response.Info.update_forward_refs()  # type: ignore
     prompt_volumes.intent_on_the_fly_response.IntentOnTheFlyResponse.update_forward_refs()  # type: ignore
+    prompt_volumes.intent_on_the_fly_response.Info.update_forward_refs()  # type: ignore
 else:
     reports.accuracy_create_overview_response.AccuracyCreateOverviewResponse.model_rebuild(_parent_namespace_depth=0)
+    reports.accuracy_create_overview_response.TrendByPeriod.model_rebuild(_parent_namespace_depth=0)
     prompt_volumes.volume_on_the_fly_response.VolumeOnTheFlyResponse.model_rebuild(_parent_namespace_depth=0)
+    prompt_volumes.volume_on_the_fly_response.Info.model_rebuild(_parent_namespace_depth=0)
     prompt_volumes.intent_on_the_fly_response.IntentOnTheFlyResponse.model_rebuild(_parent_namespace_depth=0)
+    prompt_volumes.intent_on_the_fly_response.Info.model_rebuild(_parent_namespace_depth=0)

@@ -59,7 +59,7 @@ class IntentsResource(SyncAPIResource):
         are omitted for privacy. Doesn't use the daily keyword allowance.
 
         Args:
-            matching_type: phrase_match: all tokens anywhere in the prompt. exact_match: tokens plus the normalized keyword as a contiguous substring.
+            matching_type: phrase_match: all tokens anywhere in the prompt. exact_match: tokens plus the normalized keyword as a contiguous substring. Thai, Japanese and Chinese words, which have no spaces, always match as contiguous character sequences; under phrase_match, a keyword typed without spaces behaves like exact_match, and only space-separated words may appear in any order.
             start_date: Inclusive first event week (YYYY-MM-DD). Must not be after end_date.
             end_date: Inclusive last event week (YYYY-MM-DD). Must not be before start_date.
             regions: ISO 3166-1 alpha-3 country codes (e.g. USA). Omit to include every region.
@@ -141,7 +141,7 @@ class AsyncIntentsResource(AsyncAPIResource):
         are omitted for privacy. Doesn't use the daily keyword allowance.
 
         Args:
-            matching_type: phrase_match: all tokens anywhere in the prompt. exact_match: tokens plus the normalized keyword as a contiguous substring.
+            matching_type: phrase_match: all tokens anywhere in the prompt. exact_match: tokens plus the normalized keyword as a contiguous substring. Thai, Japanese and Chinese words, which have no spaces, always match as contiguous character sequences; under phrase_match, a keyword typed without spaces behaves like exact_match, and only space-separated words may appear in any order.
             start_date: Inclusive first event week (YYYY-MM-DD). Must not be after end_date.
             end_date: Inclusive last event week (YYYY-MM-DD). Must not be before start_date.
             regions: ISO 3166-1 alpha-3 country codes (e.g. USA). Omit to include every region.

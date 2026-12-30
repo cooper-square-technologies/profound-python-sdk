@@ -14,7 +14,7 @@ __all__ = ["VolumeOnTheFlyParams"]
 
 class VolumeOnTheFlyParams(TypedDict, total=False):
     matching_type: Required[Literal["exact_match", "phrase_match"]]
-    """phrase_match: all tokens anywhere in the prompt. exact_match: tokens plus the normalized keyword as a contiguous substring."""
+    """phrase_match: all tokens anywhere in the prompt. exact_match: tokens plus the normalized keyword as a contiguous substring. Thai, Japanese and Chinese words, which have no spaces, always match as contiguous character sequences; under phrase_match, a keyword typed without spaces behaves like exact_match, and only space-separated words may appear in any order."""
 
     start_date: Required[Annotated[Union[str, date], PropertyInfo(format="iso8601")]]
     """Inclusive first event week (YYYY-MM-DD). Must not be after end_date."""

@@ -15,6 +15,8 @@ import email.utils
 from urllib.parse import urlencode
 from types import TracebackType
 from random import random
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import field, dataclass
 from typing import (
     TYPE_CHECKING,
@@ -22,7 +24,9 @@ from typing import (
     Dict,
     List,
     Type,
+    Tuple,
     Union,
+    FrozenSet,
     Generic,
     Mapping,
     TypeVar,
@@ -57,6 +61,7 @@ from ._types import (
     ResponseT,
     AnyMapping,
     PostParser,
+    AuthTokenProvider,
     BinaryTypes,
     RequestFiles,
     HttpxSendArgs,
@@ -96,6 +101,7 @@ from ._exceptions import (
     APIConnectionError,
     APIResponseValidationError,
 )
+from ._utils._logs import redact, redact_cut
 from ._utils._json import openapi_dumps
 
 log: logging.Logger = logging.getLogger(__name__)
@@ -454,6 +460,8 @@ class _BodyBuffer:
         self._limit, self._truncate = _body_limit(response, capped=capped)
         self._chunks: List[bytes] = []
         self._size = 0
+        # Whether the body was cut at the limit or the deadline, which the status error's message reads.
+        self.cut = False
 
     def add(self, pieces: Iterable[bytes]) -> bool:
         """Appends `pieces`; True once a truncated body is full and reading should stop.
@@ -466,6 +474,7 @@ class _BodyBuffer:
                 if not self._truncate:
                     raise _too_large(self._response, self._limit)
                 self._chunks.append(piece[: self._limit - self._size])
+                self.cut = True
                 return True
             self._size += len(piece)
             self._chunks.append(piece)
@@ -479,6 +488,21 @@ class _BodyBuffer:
     def content(self) -> bytes:
         """The body read, decoded and joined."""
         return b"".join(self._chunks)
+
+    def store(self) -> None:
+        """Hands the body read to the response, marking it when it was cut short (see `_body_was_cut`)."""
+        self._response._content = self.content()  # pyright: ignore[reportPrivateUsage]
+        if self.cut:
+            setattr(self._response, _BODY_CUT, True)
+
+
+# The attribute a response read short carries, so the status error masks its message as cut text.
+_BODY_CUT = "_sdk_body_cut"
+
+
+def _body_was_cut(response: httpx.Response) -> bool:
+    """Whether `response`'s error body was cut at its size limit or read deadline before it ended."""
+    return getattr(response, _BODY_CUT, False) is True
 
 
 def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None) -> None:
@@ -500,6 +524,7 @@ def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None
                     break
                 if deadline is not None and time.monotonic() > deadline:
                     if body.truncates:
+                        body.cut = True
                         break
                     raise httpx.ReadTimeout("Timed out reading the response body", request=response.request)
         else:
@@ -508,6 +533,7 @@ def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None
                     break
                 if deadline is not None and time.monotonic() > deadline:
                     if body.truncates:
+                        body.cut = True
                         break
                     raise httpx.ReadTimeout("Timed out reading the response body", request=response.request)
             else:
@@ -518,7 +544,7 @@ def _read_body(response: httpx.Response, *, capped: bool, deadline: float | None
         raise decoding_error(response, exc) from exc
     finally:
         response.close()
-    response._content = body.content()  # pyright: ignore[reportPrivateUsage]
+    body.store()
 
 
 async def _aread_body(response: httpx.Response, *, capped: bool, deadline: float | None) -> None:
@@ -548,13 +574,38 @@ async def _aread_body(response: httpx.Response, *, capped: bool, deadline: float
             except TimeoutError as exc:
                 if not body.truncates:
                     raise httpx.ReadTimeout("Timed out reading the response body", request=response.request) from exc
+                body.cut = True
     except CodingRefused as exc:
         raise _BodyRefused(exc.message, request=response.request) from None
     except zlib.error as exc:
         raise decoding_error(response, exc) from exc
     finally:
         await response.aclose()
-    response._content = body.content()  # pyright: ignore[reportPrivateUsage]
+    body.store()
+
+
+# Each request attempt's resolved credentials, keyed by client and option, while one is being built.
+# The auth properties are read several times for one request (the headers, an operation's own
+# selection, the configured check), and a token provider must run once per attempt, not once per read.
+_RESOLVED_CREDENTIALS: ContextVar[Optional[Dict[Tuple[int, str], Optional[str]]]] = ContextVar(
+    "_RESOLVED_CREDENTIALS", default=None
+)
+
+# The token providers being called right now, by identity. A provider that fetches its token through
+# the client it serves (an OAuth token request) builds a request, which reads the credential again:
+# without this, that read would call the provider again, and so on until `RecursionError`. Keyed by
+# the provider rather than the client so a `copy()`, which shares the provider, is covered too.
+_PROVIDERS_IN_CALL: ContextVar[FrozenSet[int]] = ContextVar("_PROVIDERS_IN_CALL", default=frozenset())
+
+
+@contextmanager
+def _credentials_resolved_once() -> Iterator[None]:
+    """Calls each token provider at most once inside the block, which builds one request attempt."""
+    token = _RESOLVED_CREDENTIALS.set({})
+    try:
+        yield
+    finally:
+        _RESOLVED_CREDENTIALS.reset(token)
 
 
 @dataclass
@@ -668,11 +719,13 @@ class PageInfo:
 
     @override
     def __repr__(self) -> str:
+        # Printed, so a next-page link a server returned shows without its userinfo or a credential
+        # query value, by the log's rule; `url`, `json` and `params` keep their real values.
         if self.url:
-            return f"{self.__class__.__name__}(url={self.url})"
+            return redact(f"{self.__class__.__name__}(url={self.url})")
         if self.json:
-            return f"{self.__class__.__name__}(json={self.json})"
-        return f"{self.__class__.__name__}(params={self.params})"
+            return redact(f"{self.__class__.__name__}(json={self.json})")
+        return redact(f"{self.__class__.__name__}(params={self.params})")
 
 
 class BasePage(GenericModel, Generic[_T]):
@@ -993,6 +1046,10 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
                 err_msg = f"Error code: {response.status_code} - {body}"
             except Exception:
                 err_msg = err_text or f"Error code: {response.status_code}"
+            if _body_was_cut(response):
+                # A body cut at its limit or deadline can end inside a URL's userinfo, before the `@`
+                # the printed-URL rule masks up to; `APIError.__init__` masks the rest.
+                err_msg = redact_cut(err_msg)
 
         return self._make_status_error(err_msg, body=body, response=response)
 
@@ -1009,6 +1066,46 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
     def _auth_by_scheme(self) -> dict[str, SchemeCredentials]:
         """The credentials each security scheme is sent with, by the scheme's name in the document."""
         return {}
+
+    def _resolve_credential(self, name: str, value: Union[str, AuthTokenProvider, None]) -> Optional[str]:
+        """
+        The credential a client option holds: the string itself, or what its token provider returns.
+
+        A provider is called each time the credential is applied, so a rotating or fetched token needs
+        no new client. Inside a request attempt it is called once however often the attempt reads the
+        credential, and again on each retry. `None` from it leaves the credential unset. Providers are
+        synchronous: an awaitable is refused rather than sent as text. A provider that makes a request
+        through this client (an OAuth token request) sees the credential unset on that request rather
+        than being called again.
+        """
+        if value is None or isinstance(value, str):
+            return value
+        resolved_credentials = _RESOLVED_CREDENTIALS.get()
+        key = (id(self), name)
+        if resolved_credentials is not None and key in resolved_credentials:
+            return resolved_credentials[key]
+        in_call = _PROVIDERS_IN_CALL.get()
+        if id(value) in in_call:
+            # Read again while the provider is still producing it: the request the provider is making
+            # goes out without this credential, as a token request should.
+            return None
+        token = _PROVIDERS_IN_CALL.set(in_call | {id(value)})
+        try:
+            resolved: object = value()
+        finally:
+            _PROVIDERS_IN_CALL.reset(token)
+        if resolved is None or isinstance(resolved, str):
+            if resolved_credentials is not None:
+                resolved_credentials[key] = resolved
+            return resolved
+        if inspect.iscoroutine(resolved):
+            # Closed so the interpreter does not also warn that it was never awaited.
+            resolved.close()
+        if inspect.isawaitable(resolved):
+            raise TypeError(f"The `{name}` token provider returned an awaitable; it must return a `str` or `None`")
+        raise TypeError(
+            f"Expected the `{name}` token provider to return a `str` or `None`, got {type(resolved).__name__}"
+        )
 
     def _select_auth(self, security: SecurityOptions) -> SchemeCredentials:
         """
@@ -1931,7 +2028,8 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             options = self._prepare_options(options)
 
             remaining_retries = max_retries - retries_taken
-            request = self._build_request(options, retries_taken=retries_taken)
+            with _credentials_resolved_once():
+                request = self._build_request(options, retries_taken=retries_taken)
             self._prepare_request(request)
 
             custom_auth = self._custom_auth(options.security)
@@ -2581,7 +2679,8 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             options = await self._prepare_options(options)
 
             remaining_retries = max_retries - retries_taken
-            request = self._build_request(options, retries_taken=retries_taken)
+            with _credentials_resolved_once():
+                request = self._build_request(options, retries_taken=retries_taken)
             await self._prepare_request(request)
 
             custom_auth = self._custom_auth(options.security)

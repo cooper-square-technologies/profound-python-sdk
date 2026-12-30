@@ -27,10 +27,10 @@ class TestDocuments:
     def test_method_list_with_all_params(self) -> None:
         documents = client.documents.list(
             organization_id="7c9e6679-7425-40de-944b-e07fc1f90ae7",
-            q="q",
-            sort="sort",
             limit=20,
             next_cursor="next_cursor",
+            q="q",
+            sort="sort",
         )
 
     @smoke_case("documents.retrieve:single", operation="retrieve", path="/v1/documents/{document_id}")
