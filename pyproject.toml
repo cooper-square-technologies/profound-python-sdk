@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.urls]
-Documentation = "https://docs.tryprofound.com"
+Documentation = "https://docs.profound.com"
 
 [project.optional-dependencies]
 aiohttp = ["aiohttp", "httpx_aiohttp>=0.1.9"]
